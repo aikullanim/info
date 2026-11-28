@@ -39,6 +39,22 @@ h2{font-size:15px;color:var(--mu);font-weight:600;margin:0 0 12px}
 .note{margin-top:26px;font-size:13px;color:var(--mu);line-height:1.7}
 .note a{color:var(--or2)}
 .err{color:var(--rd);font-size:13px;margin-bottom:12px;display:none}
+.t.cl{cursor:pointer;transition:border-color .2s,transform .15s;position:relative}
+.t.cl:hover{border-color:var(--or)}.t.cl.on{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,107,53,.15)}
+.t.cl .hint{position:absolute;top:14px;right:14px;font-size:11px;color:var(--or2)}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:-12px 0 28px}
+.ch[hidden]{display:none}
+.chh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.chh h2{margin:0;color:var(--tx)}
+.chh .sort{margin:0}
+.chs{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mu);margin-bottom:10px;min-height:20px}
+.chs b{color:var(--tx);font-variant-numeric:tabular-nums}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-top:6px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#cv svg{width:100%;height:auto;display:block}
+#cv .bx{cursor:pointer}#cv .bx:hover rect.b{fill:var(--or2)}
+#cv .sel rect.b{fill:var(--or2)}
+.ld2{color:var(--mu);font-size:13px;padding:60px 0;text-align:center}
 @media (max-width:560px){.m{grid-template-columns:repeat(2,1fr)}.t b{font-size:26px}}
 </style>
 </head><body>
@@ -48,10 +64,18 @@ h2{font-size:15px;color:var(--mu);font-weight:600;margin:0 0 12px}
 </header>
 <div class="err" id="err">Veriler çekilemedi. Birazdan tekrar denenecek.</div>
 <section class="kpi">
-<div class="t"><small>Toplam ziyaret</small><b id="vT">–</b><em id="vU">tekil: –</em></div>
+<div class="t cl" id="vBox" role="button" tabindex="0" aria-expanded="false" aria-controls="ch"><span class="hint">📈 Grafik</span><small>Toplam ziyaret</small><b id="vT">–</b><em id="vU">tekil: –</em></div>
 <div class="t"><small>❤️ Beğeni</small><b id="lT">–</b><em>cihaz başı 1 oy</em></div>
 <div class="t"><small>⬇️ İndirme</small><b id="dT">–</b><em id="dE">PDF açma: –</em></div>
 <div class="t"><small>👁 Önizleme</small><b id="pT">–</b><em id="cE">indirme oranı: –</em></div>
+</section>
+<section class="ch" id="ch" hidden>
+<div class="chh"><h2>📈 Ziyaret istatistiği</h2>
+<div class="sort" id="rng"><button type="button" data-r="w" class="on">Haftalık</button><button type="button" data-r="m">Aylık</button><button type="button" data-r="y">Yıllık</button></div>
+<button type="button" id="chx" aria-label="Grafiği kapat">✕</button></div>
+<div class="chs" id="chs"></div>
+<div id="cv"></div>
+<div class="lg"><span><i style="background:var(--or)"></i>Ziyaret</span><span><i style="background:var(--bl)"></i>Tekil ziyaretçi</span><span id="pick"></span></div>
 </section>
 <h2>Kit bazında</h2>
 <div class="sort" id="sort">
@@ -86,7 +110,47 @@ var jobs=[get('TOTAL').then(function(v){if(v){el('vT').textContent=fmt(v.c);el('
 kits.forEach(function(k){data[k.n]=data[k.n]||{};[['l','begeni-'],['d','indir-'],['o','pdfac-'],['p','onizle-']].forEach(function(m){jobs.push(get(m[1]+k.n).then(function(v){if(v)data[k.n][m[0]]=v.c;return v}))})});
 Promise.all(jobs).then(function(res){var bad=res.every(function(r){return r===null});el('err').style.display=bad?'block':'none';render();el('dot').className='dot';el('upd').textContent='Güncellendi: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})});
 }
-el('rf').onclick=refresh;
+/* --- ziyaret grafiği --- */
+var rng='w',cache={},AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],GN=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+function pad(n){return n<10?'0'+n:''+n}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function buckets(r){var t=new Date(),out=[],i,s,e;t.setHours(0,0,0,0);
+if(r==='y'){for(i=11;i>=0;i--){s=new Date(t.getFullYear(),t.getMonth()-i,1);e=new Date(s.getFullYear(),s.getMonth()+1,1);out.push({s:s,e:e,l:AY[s.getMonth()],f:AY[s.getMonth()]+' '+s.getFullYear()})}}
+else{var n=r==='m'?30:7;for(i=n-1;i>=0;i--){s=new Date(t);s.setDate(t.getDate()-i);e=new Date(s);e.setDate(s.getDate()+1);out.push({s:s,e:e,l:r==='w'?GN[s.getDay()]+' '+s.getDate():String(s.getDate()),f:s.getDate()+' '+AY[s.getMonth()]+' '+GN[s.getDay()]})}}
+return out}
+function getR(b){return fetch(GC+'TOTAL.json?start='+ymd(b.s)+'&end='+ymd(b.e),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){return{c:num(j.count),u:num(j.count_unique)}}).catch(function(){return{c:0,u:0,x:1}})}
+function loadChart(force){
+var key=rng,c=cache[key];
+if(c&&!force&&Date.now()-c.at<60000){drawChart(c.b);return}
+el('cv').innerHTML='<div class="ld2">Yükleniyor…</div>';el('chs').innerHTML='';el('pick').textContent='';
+var b=buckets(key);
+Promise.all(b.map(getR)).then(function(v){b.forEach(function(x,i){x.c=v[i].c;x.u=v[i].u});cache[key]={at:Date.now(),b:b};if(rng===key)drawChart(b)});
+}
+function drawChart(b){
+var W=720,H=250,L=36,R=8,T=18,B=30,cw=W-L-R,chh=H-T-B,n=b.length,max=1,tot=0,un=0,best=b[0];
+b.forEach(function(x){max=Math.max(max,x.c);tot+=x.c;un+=x.u;if(x.c>best.c)best=x});
+var step=Math.max(1,Math.ceil(max/4)),top=step*4,bw=cw/n,g='';
+for(var k=0;k<=4;k++){var y=T+chh-chh*k/4;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,.07)"/><text x="'+(L-6)+'" y="'+(y+4)+'" fill="#9095A3" font-size="11" text-anchor="end">'+fmt(step*k)+'</text>'}
+var pts=[];
+b.forEach(function(x,i){var h=chh*x.c/top,X=L+i*bw,bwI=Math.max(2,bw*.62),bx=X+(bw-bwI)/2,y=T+chh-h;
+pts.push((X+bw/2).toFixed(1)+','+(T+chh-chh*x.u/top).toFixed(1));
+g+='<g class="bx" data-i="'+i+'"><rect x="'+X+'" y="'+T+'" width="'+bw+'" height="'+chh+'" fill="transparent"/><rect class="b" x="'+bx.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bwI.toFixed(1)+'" height="'+Math.max(h,x.c?1.5:0).toFixed(1)+'" rx="3" fill="#FF6B35"/><title>'+x.f+': '+fmt(x.c)+' ziyaret, '+fmt(x.u)+' tekil</title>';
+if(n<=12&&x.c)g+='<text x="'+(X+bw/2)+'" y="'+(y-5)+'" fill="#F4F5F8" font-size="11" text-anchor="middle">'+fmt(x.c)+'</text>';
+var every=n>12?5:1;if(i%every===0||i===n-1)g+='<text x="'+(X+bw/2)+'" y="'+(H-10)+'" fill="#9095A3" font-size="11" text-anchor="middle">'+x.l+'</text>';
+g+='</g>'});
+g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#5EB1FF" stroke-width="2" stroke-linejoin="round" pointer-events="none"/>';
+pts.forEach(function(p){var q=p.split(',');g+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2.5" fill="#5EB1FF" pointer-events="none"/>'});
+el('cv').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Ziyaret grafiği">'+g+'</svg>';
+var per=rng==='y'?'Aylık':'Günlük';
+el('chs').innerHTML='<span>Toplam: <b>'+fmt(tot)+'</b></span><span>Tekil: <b>'+fmt(un)+'</b></span><span>'+per+' ort.: <b>'+fmt(Math.round(tot/n*10)/10)+'</b></span><span>En yoğun: <b>'+(best.c?best.f+' ('+fmt(best.c)+')':'–')+'</b></span>';
+[].forEach.call(el('cv').querySelectorAll('.bx'),function(gx){gx.addEventListener('click',function(){var x=b[+gx.dataset.i];[].forEach.call(el('cv').querySelectorAll('.bx'),function(o){o.classList.toggle('sel',o===gx)});el('pick').innerHTML='· <b style="color:#F4F5F8">'+x.f+'</b>: '+fmt(x.c)+' ziyaret, '+fmt(x.u)+' tekil'})});
+}
+function toggleChart(){var ch=el('ch'),open=ch.hidden;ch.hidden=!open;el('vBox').classList.toggle('on',open);el('vBox').setAttribute('aria-expanded',open);if(open){loadChart();ch.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+el('vBox').onclick=toggleChart;
+el('vBox').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleChart()}};
+el('chx').onclick=toggleChart;
+el('rng').onclick=function(e){var b=e.target.closest('button');if(!b)return;rng=b.dataset.r;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});loadChart()};
+el('rf').onclick=function(){refresh();if(!el('ch').hidden)loadChart(true)};
 el('sort').onclick=function(e){var b=e.target.closest('button');if(!b)return;sortBy=b.dataset.s;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});render()};
 loadKits().then(function(){render();refresh();setInterval(refresh,30000)}).catch(function(){el('err').style.display='block'});
 })();
