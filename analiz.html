@@ -80,9 +80,10 @@ h2{font-size:15px;color:var(--mu);font-weight:600;margin:0 0 12px}
 </section>
 <h2>Kit bazında</h2>
 <div class="sort" id="sort">
-<button type="button" data-s="l" class="on">👍 Beğeniye göre</button>
+<button type="button" data-s="d" class="on">⬇️ İndirmeye göre</button>
+<button type="button" data-s="l">👍 Beğeniye göre</button>
 <button type="button" data-s="x">👎 Beğenmemeye göre</button>
-<button type="button" data-s="d">⬇️ İndirmeye göre</button>
+
 <button type="button" data-s="p">👁 Önizlemeye göre</button>
 <button type="button" data-s="n">Sıraya göre</button>
 </div>
@@ -90,7 +91,7 @@ h2{font-size:15px;color:var(--mu);font-weight:600;margin:0 0 12px}
 <p class="note">Sayılar her 30 saniyede kendiliğinden yenilenir. <b>İndirme</b> = önizlemedeki "İndir" butonu, <b>PDF açma</b> = "PDF'i aç ↗" butonu. İndirme oranı = (indirme + PDF açma) / önizleme. Beğenme/beğenmeme oyu cihaz başına bir kez sayılır; geri alınan oylar düşülmüş net sayı gösterilir; indirme ve önizleme her tıklamada sayılır. Bu sayfa sitede hiçbir yerden linklenmez ve arama motorlarına kapalıdır.<br>Gün gün grafik, ülke, cihaz ve trafik kaynağı için: <a href="https://aikullanim.goatcounter.com" target="_blank" rel="noopener">GoatCounter paneli ↗</a></p>
 <script>
 (function(){
-var GC='https://aikullanim.goatcounter.com/counter/',kits=[],sortBy='l',data={};
+var GC='https://aikullanim.goatcounter.com/counter/',kits=[],sortBy='d',data={};
 function num(s){return parseInt(String(s||'0').replace(/\D/g,''),10)||0}
 function fmt(n){return n.toLocaleString('tr-TR')}
 function get(p){return fetch(GC+encodeURIComponent(p)+'.json',{cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}})}).then(function(j){return{c:num(j.count),u:num(j.count_unique)}}).catch(function(){return null})}
@@ -101,7 +102,7 @@ var L=0,X=0,D=0,O=0,P=0,mx={l:1,x:1,d:1,p:1,o:1};
 kits.forEach(function(k){var x=data[k.n]||{};L+=x.l||0;X+=x.x||0;D+=x.d||0;O+=x.o||0;P+=x.p||0;['l','x','d','p','o'].forEach(function(m){mx[m]=Math.max(mx[m],x[m]||0)})});
 el('lT').textContent=fmt(L);el('xT').textContent=fmt(X);el('lE').textContent=(L+X)?'memnuniyet: '+Math.round(L/(L+X)*100)+'%':'cihaz başı 1 oy';el('dT').textContent=fmt(D);el('dE').textContent='PDF açma: '+fmt(O);el('pT').textContent=fmt(P);
 el('cE').textContent='indirme oranı: '+(P?Math.round((D+O)/P*100)+'%':'–');
-var arr=kits.slice().sort(function(a,b){if(sortBy==='n')return a.n.localeCompare(b.n);var A=data[a.n]||{},B=data[b.n]||{};return (B[sortBy]||0)-(A[sortBy]||0)||a.n.localeCompare(b.n)});
+var arr=kits.slice().sort(function(a,b){if(sortBy==='n')return a.n.localeCompare(b.n);var A=data[a.n]||{},B=data[b.n]||{};return (B[sortBy]||0)-(A[sortBy]||0)||(sortBy==='d'?((B.l||0)-(A.l||0)):((B.d||0)-(A.d||0)))||(B.p||0)-(A.p||0)||a.n.localeCompare(b.n)});
 el('list').innerHTML=arr.map(function(k,i){var x=data[k.n]||{};function cell(lbl,m,c){var v=x[m]||0;return '<div class="'+c+'">'+lbl+'<b>'+fmt(v)+'</b><span class="bar"><i style="width:'+Math.round(v/mx[m]*100)+'%"></i></span></div>'}
 var r=x.p?Math.round(((x.d||0)+(x.o||0))/x.p*100)+'% indirme oranı':'';
 return '<div class="k"><img src="'+k.img+'" alt="" loading="lazy"><div><div class="kh"><strong><span class="rk">'+(i+1)+'</span>'+k.t+'</strong><span>'+r+'</span></div><div class="m">'+cell('👍 Beğendi','l','c1')+cell('👎 Beğenmedi','x','c5')+cell('⬇️ İndirme','d','c2')+cell('↗ PDF açma','o','c3')+cell('👁 Önizleme','p','c4')+'</div></div></div>'}).join('');
