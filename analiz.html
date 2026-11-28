@@ -33,7 +33,7 @@ h2{font-size:15px;color:var(--mu);font-weight:600;margin:0 0 12px}
 .m b{display:block;font-size:19px;color:var(--tx);font-variant-numeric:tabular-nums}
 .bar{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:4px;overflow:hidden}.bar i{max-height:4px}
 .bar i{display:block;height:100%;border-radius:4px}
-.c1 i{background:var(--rd)}.c2 i{background:var(--or)}.c3 i{background:var(--bl)}.c4 i{background:var(--gr)}.c5 i{background:#8A8FA0}
+.c1 i{background:#22B866}.c2 i{background:var(--or)}.c3 i{background:var(--bl)}.c4 i{background:var(--gr)}.c5 i{background:#8A8FA0}
 .rk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.07);font-size:11px;margin-right:6px;color:var(--mu)}
 .k:first-child .rk{background:var(--or);color:#fff}
 .note{margin-top:26px;font-size:13px;color:var(--mu);line-height:1.7}
@@ -87,7 +87,7 @@ h2{font-size:15px;color:var(--mu);font-weight:600;margin:0 0 12px}
 <button type="button" data-s="n">Sıraya göre</button>
 </div>
 <div class="list" id="list"></div>
-<p class="note">Sayılar her 30 saniyede kendiliğinden yenilenir. <b>İndirme</b> = önizlemedeki "İndir" butonu, <b>PDF açma</b> = "PDF'i aç ↗" butonu. İndirme oranı = (indirme + PDF açma) / önizleme. Beğenme/beğenmeme oyu cihaz başına bir kez sayılır; indirme ve önizleme her tıklamada sayılır. Bu sayfa sitede hiçbir yerden linklenmez ve arama motorlarına kapalıdır.<br>Gün gün grafik, ülke, cihaz ve trafik kaynağı için: <a href="https://aikullanim.goatcounter.com" target="_blank" rel="noopener">GoatCounter paneli ↗</a></p>
+<p class="note">Sayılar her 30 saniyede kendiliğinden yenilenir. <b>İndirme</b> = önizlemedeki "İndir" butonu, <b>PDF açma</b> = "PDF'i aç ↗" butonu. İndirme oranı = (indirme + PDF açma) / önizleme. Beğenme/beğenmeme oyu cihaz başına bir kez sayılır; geri alınan oylar düşülmüş net sayı gösterilir; indirme ve önizleme her tıklamada sayılır. Bu sayfa sitede hiçbir yerden linklenmez ve arama motorlarına kapalıdır.<br>Gün gün grafik, ülke, cihaz ve trafik kaynağı için: <a href="https://aikullanim.goatcounter.com" target="_blank" rel="noopener">GoatCounter paneli ↗</a></p>
 <script>
 (function(){
 var GC='https://aikullanim.goatcounter.com/counter/',kits=[],sortBy='l',data={};
@@ -109,8 +109,8 @@ return '<div class="k"><img src="'+k.img+'" alt="" loading="lazy"><div><div clas
 function refresh(){
 el('dot').className='dot ld';
 var jobs=[get('TOTAL').then(function(v){if(v){el('vT').textContent=fmt(v.c);el('vU').textContent='tekil: '+fmt(v.u)}return v})];
-kits.forEach(function(k){data[k.n]=data[k.n]||{};[['l','begeni-'+k.n],['x','begenmedi-'+k.n],['d','kit-'+k.n+'-indir'],['o','kit-'+k.n+'-pdf-ac'],['p','kit-'+k.n+'-onizle']].forEach(function(m){jobs.push(get(m[1]).then(function(v){if(v)data[k.n][m[0]]=v.c;return v}))})});
-Promise.all(jobs).then(function(res){var bad=res.every(function(r){return r===null});el('err').style.display=bad?'block':'none';render();el('dot').className='dot';el('upd').textContent='Güncellendi: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})});
+kits.forEach(function(k){data[k.n]=data[k.n]||{};[['lr','begeni-'+k.n],['xr','begenmedi-'+k.n],['lg','begeni-geri-'+k.n],['xg','begenmedi-geri-'+k.n],['d','kit-'+k.n+'-indir'],['o','kit-'+k.n+'-pdf-ac'],['p','kit-'+k.n+'-onizle']].forEach(function(m){jobs.push(get(m[1]).then(function(v){if(v)data[k.n][m[0]]=v.c;return v}))})});
+Promise.all(jobs).then(function(res){kits.forEach(function(k){var x=data[k.n];x.l=Math.max(0,(x.lr||0)-(x.lg||0));x.x=Math.max(0,(x.xr||0)-(x.xg||0))});var bad=res.every(function(r){return r===null});el('err').style.display=bad?'block':'none';render();el('dot').className='dot';el('upd').textContent='Güncellendi: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})});
 }
 /* --- ziyaret grafiği --- */
 var rng='w',cache={},AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],GN=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
