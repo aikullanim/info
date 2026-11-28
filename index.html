@@ -166,6 +166,7 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-c
 </div>
 
 <script>
+function gc(p,t){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
@@ -173,17 +174,24 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.kit').forEach(k=>k.classList.toggle('hide',b.dataset.f!=='all'&&k.dataset.cat!==b.dataset.f));
 });
 const md=document.getElementById('md'),mp=document.getElementById('mp');let last=null;
-function openKit(k){last=k;document.getElementById('mt').textContent=k.dataset.t;
+function openKit(k){last=k;gc('kit-'+k.dataset.n+'-onizle',k.dataset.t+' · önizleme');document.getElementById('mt').textContent=k.dataset.t;
  mp.innerHTML=[1,2,3].map(i=>`<img src="img/k${k.dataset.n}-${i}.jpg" alt="${k.dataset.t} sayfa ${i}">`).join('');
  document.getElementById('mo').href=k.dataset.f;document.getElementById('md2').href=k.dataset.f;
  md.classList.add('on');document.body.style.overflow='hidden';document.getElementById('mx').focus();}
 function closeKit(){md.classList.remove('on');document.body.style.overflow='';last&&last.focus();}
 document.querySelectorAll('.kit').forEach(k=>{k.onclick=()=>openKit(k);k.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openKit(k)}}});
 document.getElementById('mx').onclick=closeKit;
+document.getElementById('mo').addEventListener('click',()=>last&&gc('kit-'+last.dataset.n+'-pdf-ac',last.dataset.t+' · PDF açıldı'));
+document.getElementById('md2').addEventListener('click',()=>last&&gc('kit-'+last.dataset.n+'-indir',last.dataset.t+' · indirildi'));
+document.querySelectorAll('a[href^="http"]').forEach(a=>{if(a.id)return;a.addEventListener('click',()=>{
+ const h=a.href;const n=h.includes('gelisim.si')?'iletisim-gelisim':h.includes('instagram')?'sosyal-instagram':h.includes('youtube')?'sosyal-youtube':h.includes('tiktok')?'sosyal-tiktok':'link';
+ gc(n+(a.closest('nav')?'-menu':a.closest('.hero')?'-ust':''),a.textContent.trim()||n)})});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>gc('filtre-'+b.dataset.f,'Filtre: '+b.textContent)));
 md.onclick=e=>{if(e.target===md)closeKit()};
 document.addEventListener('keydown',e=>{if(!md.classList.contains('on'))return;
  if(e.key==='Escape')closeKit();
  if(e.key==='ArrowRight')mp.scrollBy({left:316,behavior:'smooth'});
  if(e.key==='ArrowLeft')mp.scrollBy({left:-316,behavior:'smooth'});});
 </script>
+<script data-goatcounter="https://aikullanim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
