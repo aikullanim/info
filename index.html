@@ -179,8 +179,8 @@ const md=document.getElementById('md'),mp=document.getElementById('mp');let last
 function openKit(k){last=k;gc('kit-'+k.dataset.n+'-onizle',k.dataset.t+' · önizleme');document.getElementById('mt').textContent=k.dataset.t;
  mp.innerHTML=[1,2,3].map(i=>`<img src="img/k${k.dataset.n}-${i}.jpg" alt="${k.dataset.t} sayfa ${i}">`).join('');
  document.getElementById('mo').href=k.dataset.f;document.getElementById('md2').href='https://raw.githubusercontent.com/aikullanim/info/main/'+k.dataset.f;
- md.classList.add('on');document.body.style.overflow='hidden';document.getElementById('mx').focus();}
-function closeKit(){md.classList.remove('on');document.body.style.overflow='';last&&last.focus();}
+ md.classList.add('on');mp.scrollLeft=0;document.body.style.overflow='hidden';document.getElementById('mx').focus();}
+function closeKit(){mp.scrollLeft=0;md.classList.remove('on');document.body.style.overflow='';last&&last.focus();}
 document.querySelectorAll('.kit').forEach(k=>{k.onclick=()=>openKit(k);k.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openKit(k)}}});
 document.getElementById('mx').onclick=closeKit;
 document.getElementById('mo').addEventListener('click',()=>last&&gc('kit-'+last.dataset.n+'-pdf-ac',last.dataset.t+' · PDF açıldı'));
