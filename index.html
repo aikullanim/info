@@ -208,5 +208,15 @@ paint();
 b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();if(on)return;on=true;try{localStorage.setItem(K+n,'1')}catch(e){}paint();b.classList.add('pop');var i=0;(function s(){if(!send(n,t)&&i++<20)setTimeout(s,500)})()});
 cv.appendChild(b)})})();
 </script>
+<script>
+(function(){var cur=null,ct='';
+function ev(p,t){var i=0;(function s(){var g=window.goatcounter;if(g&&g.count){g.count({path:p,title:t,event:true})}else if(i++<20)setTimeout(s,500)})()}
+function pick(e){var k=e.target.closest&&e.target.closest('.kit');if(!k||e.target.closest('.lk-h'))return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;cur=k.dataset.n;ct=k.dataset.t;ev('onizle-'+cur,'\ud83d\udc41 '+ct)}
+document.addEventListener('click',pick,true);document.addEventListener('keydown',pick,true);
+var a=document.getElementById('md2'),o=document.getElementById('mo');
+if(a)a.addEventListener('click',function(){if(cur)ev('indir-'+cur,'\u2b07\ufe0f '+ct)});
+if(o)o.addEventListener('click',function(){if(cur)ev('pdfac-'+cur,'\u2197 '+ct)});
+})();
+</script>
 <script data-goatcounter="https://aikullanim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
