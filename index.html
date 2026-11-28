@@ -107,7 +107,7 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-c
 }
 @media (prefers-reduced-motion:reduce){.wc{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
-<style>.kit .cv{position:relative}.lk-h{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(5,5,7,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s,background .2s,border-color .2s}.lk-h:hover{transform:scale(1.08)}.lk-h:focus-visible{outline:2px solid var(--or2);outline-offset:2px}.lk-h path{fill:none;stroke:#fff;stroke-width:2}.lk-h.on{background:var(--or);border-color:var(--or);cursor:default}.lk-h.on path{fill:#fff}.lk-h.pop{animation:lkp .35s ease-out}@keyframes lkp{50%{transform:scale(1.3)}}@media (prefers-reduced-motion:reduce){.lk-h,.lk-h.pop{transition:none;animation:none}}.grid{grid-template-columns:none!important;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:clamp(180px,40vw,280px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:12px 4px 18px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--or) transparent}.grid>.kit{scroll-snap-align:start}.grid::-webkit-scrollbar{height:6px}.grid::-webkit-scrollbar-thumb{background:var(--or);border-radius:6px}</style>
+<style>.kit .cv{position:relative}.vt{position:absolute;top:10px;right:10px;z-index:3;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(5,5,7,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}.vt button{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,opacity .2s,transform .2s}.vt svg{width:18px;height:18px;display:block}.vt .dn svg{transform:rotate(180deg)}.vt path{fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.vt:not(.done) .up{animation:vtA 2.8s ease-in-out infinite}.vt:not(.done) .dn{animation:vtA 2.8s ease-in-out 1.4s infinite}@keyframes vtA{0%,42%{background:var(--or);transform:scale(1.12)}50%,100%{background:transparent;transform:scale(.92)}}.vt:not(.done):hover button{animation:none}.vt:not(.done) button:hover{background:var(--or);transform:scale(1.1)}.vt button:focus-visible{outline:2px solid var(--or2);outline-offset:1px}.vt button.on{background:var(--or)}.vt button.on path{fill:#fff}.vt.done button{cursor:default}.vt.done button:not(.on){opacity:.4}@media (prefers-reduced-motion:reduce){.vt button{animation:none!important;transition:none}}.grid{grid-template-columns:none!important;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:clamp(180px,40vw,280px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:12px 4px 18px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--or) transparent}.grid>.kit{scroll-snap-align:start}.grid::-webkit-scrollbar{height:6px}.grid::-webkit-scrollbar-thumb{background:var(--or);border-radius:6px}</style>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -196,17 +196,17 @@ document.addEventListener('keydown',e=>{if(!md.classList.contains('on'))return;
  if(e.key==='ArrowLeft')mp.scrollBy({left:-316,behavior:'smooth'});});
 </script>
 <script>
-(function(){var K='aik_like_';
-function send(n,t){var g=window.goatcounter;if(g&&g.count){g.count({path:'begeni-'+n,title:'\u2764\ufe0f '+t,event:true});return true}return false}
-document.querySelectorAll('.kit').forEach(function(k){var n=k.dataset.n,t=k.dataset.t,cv=k.querySelector('.cv')||k,on=false;
-try{on=localStorage.getItem(K+n)==='1'}catch(e){}
-var b=document.createElement('button');b.type='button';b.className='lk-h';
-b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.5s-7.3-4.5-9.6-8.9C.9 8.5 2.7 4.5 6.4 4.5c2.2 0 3.7 1.2 5.6 3.4 1.9-2.2 3.4-3.4 5.6-3.4 3.7 0 5.5 4 4 7.1-2.3 4.4-9.6 8.9-9.6 8.9z"/></svg>';
-function paint(){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?t+' beğenildi':t+' beğen')}
+(function(){var K='aik_vote_',P='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10.5v9.5H3.5v-9.5H7zm0 0 4-6.5c1.3 0 2.3 1 2.1 2.3L12.6 10h5.6c1.2 0 2.1 1.1 1.9 2.3l-1.2 6.2c-.2.9-1 1.5-1.9 1.5H7"/></svg>';
+function ev(p,t){var i=0;(function s(){var g=window.goatcounter;if(g&&g.count){g.count({path:p,title:t,event:true})}else if(i++<20)setTimeout(s,500)})()}
+document.querySelectorAll('.kit').forEach(function(k){var n=k.dataset.n,t=k.dataset.t,cv=k.querySelector('.cv')||k,v=null;
+try{v=localStorage.getItem(K+n);if(!v&&localStorage.getItem('aik_like_'+n)==='1')v='up'}catch(e){}
+var w=document.createElement('div');w.className='vt';w.setAttribute('role','group');w.setAttribute('aria-label',t+' için oy ver');
+w.innerHTML='<button type="button" class="up" data-v="up" aria-label="Beğendim">'+P+'</button><button type="button" class="dn" data-v="dn" aria-label="Beğenmedim">'+P+'</button>';
+function paint(){w.classList.toggle('done',!!v);[].forEach.call(w.children,function(b){var on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
 paint();
-['keydown','keyup'].forEach(function(e){b.addEventListener(e,function(ev){ev.stopPropagation()})});
-b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();if(on)return;on=true;try{localStorage.setItem(K+n,'1')}catch(e){}paint();b.classList.add('pop');var i=0;(function s(){if(!send(n,t)&&i++<20)setTimeout(s,500)})()});
-cv.appendChild(b)})})();
+['click','keydown','keyup'].forEach(function(e){w.addEventListener(e,function(x){x.stopPropagation()})});
+w.addEventListener('click',function(e){e.preventDefault();var b=e.target.closest('button');if(!b||v)return;v=b.dataset.v;try{localStorage.setItem(K+n,v)}catch(x){}paint();if(v==='up')ev('begeni-'+n,'\ud83d\udc4d '+t);else ev('begenmedi-'+n,'\ud83d\udc4e '+t)});
+cv.appendChild(w)})})();
 </script>
 <script data-goatcounter="https://aikullanim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
