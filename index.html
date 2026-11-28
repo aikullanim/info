@@ -197,15 +197,17 @@ document.addEventListener('keydown',e=>{if(!md.classList.contains('on'))return;
 </script>
 <script>
 (function(){var K='aik_vote_',P='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10.5v9.5H3.5v-9.5H7zm0 0 4-6.5c1.3 0 2.3 1 2.1 2.3L12.6 10h5.6c1.2 0 2.1 1.1 1.9 2.3l-1.2 6.2c-.2.9-1 1.5-1.9 1.5H7"/></svg>',all=[];
+function vp(b,n){var c=1;try{c=(+localStorage.getItem('aik_v_'+b+n)||0)+1;localStorage.setItem('aik_v_'+b+n,c)}catch(e){c=1}return b+n+(c>1?'-'+c:'')}
 function ev(p,t){var i=0;(function s(){var g=window.goatcounter;if(g&&g.count){g.count({path:p,title:t,event:true})}else if(i++<20)setTimeout(s,500)})()}
 document.querySelectorAll('.kit').forEach(function(k){var n=k.dataset.n,t=k.dataset.t,cv=k.querySelector('.cv')||k,v=null;
 try{v=localStorage.getItem(K+n);if(!v&&localStorage.getItem('aik_like_'+n)==='1')v='up'}catch(e){}
+if(v){try{var bk=(v==='up'?'begeni-':'begenmedi-')+n;if(!localStorage.getItem('aik_v_'+bk))localStorage.setItem('aik_v_'+bk,'1')}catch(e){}}
 var b=document.createElement('button');b.type='button';b.className='vt';b.innerHTML=P;
 var o={b:b,s:'up',v:v,t:t};
 function paint(){var s=o.v||o.s;b.classList.toggle('dn',s==='dn');b.classList.toggle('done',!!o.v);b.setAttribute('aria-label',o.v?(t+': '+(o.v==='up'?'beğendin':'beğenmedin')+', geri almak için bas'):(s==='up'?t+' beğen':t+' beğenme'))}
 o.paint=paint;paint();all.push(o);
 ['keydown','keyup'].forEach(function(e){b.addEventListener(e,function(x){x.stopPropagation()})});
-b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(o.v){var u=o.v;o.v=null;o.s=u;try{localStorage.removeItem(K+n);localStorage.removeItem('aik_like_'+n)}catch(x){}paint();b.classList.remove('pop');ev((u==='up'?'begeni-geri-':'begenmedi-geri-')+n,'↩ '+t);return}b.classList.remove('pop');void b.offsetWidth;o.v=o.s;try{localStorage.setItem(K+n,o.v)}catch(x){}paint();b.classList.add('pop');if(o.v==='up')ev('begeni-'+n,'\ud83d\udc4d '+t);else ev('begenmedi-'+n,'\ud83d\udc4e '+t)});
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(o.v){var u=o.v;o.v=null;o.s=u;try{localStorage.removeItem(K+n);localStorage.removeItem('aik_like_'+n)}catch(x){}paint();b.classList.remove('pop');ev(vp(u==='up'?'begeni-geri-':'begenmedi-geri-',n),'↩ '+t);return}b.classList.remove('pop');void b.offsetWidth;o.v=o.s;try{localStorage.setItem(K+n,o.v)}catch(x){}paint();b.classList.add('pop');if(o.v==='up')ev(vp('begeni-',n),'\ud83d\udc4d '+t);else ev(vp('begenmedi-',n),'\ud83d\udc4e '+t)});
 cv.appendChild(b)});
 setInterval(function(){all.forEach(function(o){if(!o.v){o.s=o.s==='up'?'dn':'up';o.paint()}})},1400);
 })();

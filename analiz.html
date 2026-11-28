@@ -64,7 +64,7 @@ h2{font-size:15px;color:var(--mu);font-weight:600;margin:0 0 12px}
 </header>
 <div class="err" id="err">Veriler çekilemedi. Birazdan tekrar denenecek.</div>
 <section class="kpi">
-<div class="t cl" id="vBox" role="button" tabindex="0" aria-expanded="false" aria-controls="ch"><span class="hint">📈 Grafik</span><small>Toplam ziyaret</small><b id="vT">–</b><em id="vU">tekil: –</em></div>
+<div class="t cl" id="vBox" role="button" tabindex="0" aria-expanded="false" aria-controls="ch"><span class="hint">📈 Grafik</span><small>Toplam ziyaret</small><b id="vT">–</b><em>kişi bazında</em></div>
 <div class="t"><small>👍 Beğendi</small><b id="lT">–</b><em id="lE">cihaz başı 1 oy</em></div>
 <div class="t"><small>👎 Beğenmedi</small><b id="xT">–</b><em>cihaz başı 1 oy</em></div>
 <div class="t"><small>⬇️ İndirme</small><b id="dT">–</b><em id="dE">PDF açma: –</em></div>
@@ -76,7 +76,7 @@ h2{font-size:15px;color:var(--mu);font-weight:600;margin:0 0 12px}
 <button type="button" id="chx" aria-label="Grafiği kapat">✕</button></div>
 <div class="chs" id="chs"></div>
 <div id="cv"></div>
-<div class="lg"><span><i style="background:var(--or)"></i>Ziyaret</span><span><i style="background:var(--bl)"></i>Tekil ziyaretçi</span><span id="pick"></span></div>
+<div class="lg"><span><i style="background:var(--or)"></i>Ziyaret</span><span id="pick"></span></div>
 </section>
 <h2>Kit bazında</h2>
 <div class="sort" id="sort">
@@ -88,13 +88,14 @@ h2{font-size:15px;color:var(--mu);font-weight:600;margin:0 0 12px}
 <button type="button" data-s="n">Sıraya göre</button>
 </div>
 <div class="list" id="list"></div>
-<p class="note">Sayılar her 30 saniyede kendiliğinden yenilenir. <b>İndirme</b> = önizlemedeki "İndir" butonu, <b>PDF açma</b> = "PDF'i aç ↗" butonu. İndirme oranı = (indirme + PDF açma) / önizleme. Beğenme/beğenmeme oyu cihaz başına bir kez sayılır; geri alınan oylar düşülmüş net sayı gösterilir; indirme ve önizleme her tıklamada sayılır. Bu sayfa sitede hiçbir yerden linklenmez ve arama motorlarına kapalıdır.<br>Gün gün grafik, ülke, cihaz ve trafik kaynağı için: <a href="https://aikullanim.goatcounter.com" target="_blank" rel="noopener">GoatCounter paneli ↗</a></p>
+<p class="note">Sayılar her 30 saniyede kendiliğinden yenilenir. <b>İndirme</b> = önizlemedeki "İndir" butonu, <b>PDF açma</b> = "PDF'i aç ↗" butonu. İndirme oranı = (indirme + PDF açma) / önizleme. Beğenme/beğenmeme her cihazın son oyuna göre net sayıdır (geri alınan oylar düşülür). Ziyaret, indirme, PDF açma ve önizleme <b>kişi sayısıdır</b>: GoatCounter aynı kişinin birkaç saat içindeki tekrar tıklamalarını bir kez sayar. Yeni sayılar birkaç dakika gecikmeli görünebilir. Bu sayfa sitede hiçbir yerden linklenmez ve arama motorlarına kapalıdır.<br>Gün gün grafik, ülke, cihaz ve trafik kaynağı için: <a href="https://aikullanim.goatcounter.com" target="_blank" rel="noopener">GoatCounter paneli ↗</a></p>
 <script>
 (function(){
 var GC='https://aikullanim.goatcounter.com/counter/',kits=[],sortBy='d',data={};
 function num(s){return parseInt(String(s||'0').replace(/\D/g,''),10)||0}
 function fmt(n){return n.toLocaleString('tr-TR')}
 function get(p){return fetch(GC+encodeURIComponent(p)+'.json',{cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}})}).then(function(j){return{c:num(j.count),u:num(j.count_unique)}}).catch(function(){return null})}
+function sumV(b){var tot=0,ok=false;function step(k){return get(b+(k>1?'-'+k:'')).then(function(v){if(v)ok=true;if(!v||!v.c)return ok?{c:tot}:null;tot+=v.c;return k>=30?{c:tot}:step(k+1)})}return step(1)}
 function loadKits(){return fetch('index.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html');kits=[].map.call(d.querySelectorAll('.kit'),function(k){var im=k.querySelector('img');return{n:k.dataset.n,t:k.dataset.t,img:im?im.getAttribute('src'):''}})})}
 function el(id){return document.getElementById(id)}
 function render(){
@@ -109,8 +110,8 @@ return '<div class="k"><img src="'+k.img+'" alt="" loading="lazy"><div><div clas
 }
 function refresh(){
 el('dot').className='dot ld';
-var jobs=[get('TOTAL').then(function(v){if(v){el('vT').textContent=fmt(v.c);el('vU').textContent='tekil: '+fmt(v.u)}return v})];
-kits.forEach(function(k){data[k.n]=data[k.n]||{};[['lr','begeni-'+k.n],['xr','begenmedi-'+k.n],['lg','begeni-geri-'+k.n],['xg','begenmedi-geri-'+k.n],['d','kit-'+k.n+'-indir'],['o','kit-'+k.n+'-pdf-ac'],['p','kit-'+k.n+'-onizle']].forEach(function(m){jobs.push(get(m[1]).then(function(v){if(v)data[k.n][m[0]]=v.c;return v}))})});
+var jobs=[get('TOTAL').then(function(v){if(v){el('vT').textContent=fmt(v.c)}return v})];
+kits.forEach(function(k){data[k.n]=data[k.n]||{};[['lr','begeni-'+k.n],['xr','begenmedi-'+k.n],['lg','begeni-geri-'+k.n],['xg','begenmedi-geri-'+k.n]].forEach(function(m){jobs.push(sumV(m[1]).then(function(v){if(v)data[k.n][m[0]]=v.c;return v}))});[['d','kit-'+k.n+'-indir'],['o','kit-'+k.n+'-pdf-ac'],['p','kit-'+k.n+'-onizle']].forEach(function(m){jobs.push(get(m[1]).then(function(v){if(v)data[k.n][m[0]]=v.c;return v}))})});
 Promise.all(jobs).then(function(res){kits.forEach(function(k){var x=data[k.n];x.l=Math.max(0,(x.lr||0)-(x.lg||0));x.x=Math.max(0,(x.xr||0)-(x.xg||0))});var bad=res.every(function(r){return r===null});el('err').style.display=bad?'block':'none';render();el('dot').className='dot';el('upd').textContent='Güncellendi: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})});
 }
 /* --- ziyaret grafiği --- */
@@ -137,16 +138,14 @@ for(var k=0;k<=4;k++){var y=T+chh-chh*k/4;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1
 var pts=[];
 b.forEach(function(x,i){var h=chh*x.c/top,X=L+i*bw,bwI=Math.max(2,bw*.62),bx=X+(bw-bwI)/2,y=T+chh-h;
 pts.push((X+bw/2).toFixed(1)+','+(T+chh-chh*x.u/top).toFixed(1));
-g+='<g class="bx" data-i="'+i+'"><rect x="'+X+'" y="'+T+'" width="'+bw+'" height="'+chh+'" fill="transparent"/><rect class="b" x="'+bx.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bwI.toFixed(1)+'" height="'+Math.max(h,x.c?1.5:0).toFixed(1)+'" rx="3" fill="#FF6B35"/><title>'+x.f+': '+fmt(x.c)+' ziyaret, '+fmt(x.u)+' tekil</title>';
+g+='<g class="bx" data-i="'+i+'"><rect x="'+X+'" y="'+T+'" width="'+bw+'" height="'+chh+'" fill="transparent"/><rect class="b" x="'+bx.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bwI.toFixed(1)+'" height="'+Math.max(h,x.c?1.5:0).toFixed(1)+'" rx="3" fill="#FF6B35"/><title>'+x.f+': '+fmt(x.c)+' ziyaret</title>';
 if(n<=12&&x.c)g+='<text x="'+(X+bw/2)+'" y="'+(y-5)+'" fill="#F4F5F8" font-size="11" text-anchor="middle">'+fmt(x.c)+'</text>';
 var every=n>12?5:1;if(i%every===0||i===n-1)g+='<text x="'+(X+bw/2)+'" y="'+(H-10)+'" fill="#9095A3" font-size="11" text-anchor="middle">'+x.l+'</text>';
 g+='</g>'});
-g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#5EB1FF" stroke-width="2" stroke-linejoin="round" pointer-events="none"/>';
-pts.forEach(function(p){var q=p.split(',');g+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2.5" fill="#5EB1FF" pointer-events="none"/>'});
 el('cv').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Ziyaret grafiği">'+g+'</svg>';
 var per=rng==='y'?'Aylık':'Günlük';
-el('chs').innerHTML='<span>Toplam: <b>'+fmt(tot)+'</b></span><span>Tekil: <b>'+fmt(un)+'</b></span><span>'+per+' ort.: <b>'+fmt(Math.round(tot/n*10)/10)+'</b></span><span>En yoğun: <b>'+(best.c?best.f+' ('+fmt(best.c)+')':'–')+'</b></span>';
-[].forEach.call(el('cv').querySelectorAll('.bx'),function(gx){gx.addEventListener('click',function(){var x=b[+gx.dataset.i];[].forEach.call(el('cv').querySelectorAll('.bx'),function(o){o.classList.toggle('sel',o===gx)});el('pick').innerHTML='· <b style="color:#F4F5F8">'+x.f+'</b>: '+fmt(x.c)+' ziyaret, '+fmt(x.u)+' tekil'})});
+el('chs').innerHTML='<span>Toplam: <b>'+fmt(tot)+'</b></span><span>'+per+' ort.: <b>'+fmt(Math.round(tot/n*10)/10)+'</b></span><span>En yoğun: <b>'+(best.c?best.f+' ('+fmt(best.c)+')':'–')+'</b></span>';
+[].forEach.call(el('cv').querySelectorAll('.bx'),function(gx){gx.addEventListener('click',function(){var x=b[+gx.dataset.i];[].forEach.call(el('cv').querySelectorAll('.bx'),function(o){o.classList.toggle('sel',o===gx)});el('pick').innerHTML='· <b style="color:#F4F5F8">'+x.f+'</b>: '+fmt(x.c)+' ziyaret'})});
 }
 function toggleChart(){var ch=el('ch'),open=ch.hidden;ch.hidden=!open;el('vBox').classList.toggle('on',open);el('vBox').setAttribute('aria-expanded',open);if(open){loadChart();ch.scrollIntoView({behavior:'smooth',block:'nearest'})}}
 el('vBox').onclick=toggleChart;
