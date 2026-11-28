@@ -58,6 +58,12 @@ h2 em{font-style:normal;color:#6B7080;display:block}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .kit{cursor:pointer;outline:none;transition:opacity .35s,transform .35s}
 .kit.hide{display:none}
+.srch{display:flex;align-items:center;gap:10px;margin-top:14px;width:min(460px,100%);border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);padding:0 16px;transition:border-color .2s}
+.srch:focus-within{border-color:rgba(255,107,53,.6)}
+.srch svg{width:18px;height:18px;flex:none;fill:none;stroke:#9095A3;stroke-width:2;stroke-linecap:round}
+.srch input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font:500 15px Inter;padding:12px 0}
+.srch input::placeholder{color:#7C8190}
+.nores{margin-top:14px;color:#C4C7D0;font-size:14px}.nores a{color:var(--or2)}
 .cv{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);aspect-ratio:642/909;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
 .cv img{width:100%;height:100%;object-fit:cover}
 .peek{position:absolute;left:50%;bottom:18px;transform:translate(-50%,10px);opacity:0;font:700 14px 'Space Grotesk';background:#fff;color:#0A0A0D;padding:10px 18px;border-radius:999px;transition:.3s}
@@ -116,7 +122,7 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-c
 <a class="btn o sm" href="https://www.instagram.com/ai.kullanim">Takip et</a></nav>
 
 <header class="hero" id="top">
-<a class="pill" href="#kitler"><b></b>Yeni: 6 ücretsiz aksiyon kiti ↓</a>
+<a class="pill" href="#kitler"><b></b>Yeni: 9 ücretsiz aksiyon kiti ↓</a>
 <h1>Videoyu izle.<span>Kiti aç, hemen yap.</span></h1>
 <p class="sub">Hazır promptlar, tıklanabilir linkler, şipşak adımlar. Hepsi ücretsiz.</p>
 <div class="ctas"><a class="btn o" href="#kitler">Kitleri gör</a><a class="btn g" href="https://www.instagram.com/ai.kullanim"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>Videoları izle</a></div>
@@ -126,21 +132,28 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-c
 <div class="wall" aria-hidden="true"><div class="wi"><div class="wc"><img src="img/k04-1.jpg" alt="" loading="lazy"><img src="img/k04-3.jpg" alt="" loading="lazy"><img src="img/k02-2.jpg" alt="" loading="lazy"><img src="img/k04-1.jpg" alt="" loading="lazy"><img src="img/k04-3.jpg" alt="" loading="lazy"><img src="img/k02-2.jpg" alt="" loading="lazy"></div><div class="wc"><img src="img/k01-2.jpg" alt="" loading="lazy"><img src="img/k06-3.jpg" alt="" loading="lazy"><img src="img/k04-2.jpg" alt="" loading="lazy"><img src="img/k01-2.jpg" alt="" loading="lazy"><img src="img/k06-3.jpg" alt="" loading="lazy"><img src="img/k04-2.jpg" alt="" loading="lazy"></div><div class="wc"><img src="img/k06-1.jpg" alt="" loading="lazy"><img src="img/k01-1.jpg" alt="" loading="lazy"><img src="img/k01-3.jpg" alt="" loading="lazy"><img src="img/k06-1.jpg" alt="" loading="lazy"><img src="img/k01-1.jpg" alt="" loading="lazy"><img src="img/k01-3.jpg" alt="" loading="lazy"></div><div class="wc"><img src="img/k05-1.jpg" alt="" loading="lazy"><img src="img/k05-3.jpg" alt="" loading="lazy"><img src="img/k05-2.jpg" alt="" loading="lazy"><img src="img/k05-1.jpg" alt="" loading="lazy"><img src="img/k05-3.jpg" alt="" loading="lazy"><img src="img/k05-2.jpg" alt="" loading="lazy"></div><div class="wc"><img src="img/k03-2.jpg" alt="" loading="lazy"><img src="img/k03-1.jpg" alt="" loading="lazy"><img src="img/k03-3.jpg" alt="" loading="lazy"><img src="img/k03-2.jpg" alt="" loading="lazy"><img src="img/k03-1.jpg" alt="" loading="lazy"><img src="img/k03-3.jpg" alt="" loading="lazy"></div><div class="wc"><img src="img/k02-1.jpg" alt="" loading="lazy"><img src="img/k06-2.jpg" alt="" loading="lazy"><img src="img/k02-3.jpg" alt="" loading="lazy"><img src="img/k02-1.jpg" alt="" loading="lazy"><img src="img/k06-2.jpg" alt="" loading="lazy"><img src="img/k02-3.jpg" alt="" loading="lazy"></div></div></div>
 
 <section id="kitler" class="wrap">
-<div class="hd rv"><h2>Altı kit.<em>Hepsi ücretsiz.</em></h2>
-<div class="tabs" role="tablist"><button class="on" data-f="all">Hepsi</button><button data-f="claude">Claude</button><button data-f="anim">Animasyon</button></div></div>
-<div class="grid"><article class="kit" data-cat="claude" data-n="01" data-t="Claude Skill kiti" data-f="pdf/01_claude-skill-rehberi.pdf" tabindex="0" role="button" aria-label="Claude Skill kiti önizle">
+<div class="hd rv"><h2>Dokuz kit.<em>Hepsi ücretsiz.</em></h2>
+<div class="tabs" role="tablist"><button class="on" data-f="all">Hepsi</button><button data-f="claude">Claude</button><button data-f="anim">Animasyon</button><button data-f="ses">Ses</button></div>
+<label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Yorumdaki kelimeyi ara: skill, openverse…" aria-label="Kit ara" autocomplete="off" enterkeyhint="search"></label><p class="nores" id="nores" hidden>Bu kelimeyle kit bulunamadı. <a href="https://www.instagram.com/ai.kullanim">Instagram’dan yaz</a>, hazırlayalım.</p></div>
+<div class="grid"><article class="kit" data-cat="claude" data-k="skill, claude skill, claude" data-n="01" data-t="Claude Skill kiti" data-f="pdf/skill-claude-skill-kiti.pdf" tabindex="0" role="button" aria-label="Claude Skill kiti önizle">
 <div class="cv"><img src="img/k01-1.jpg" alt="Claude Skill kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
-<div class="kb"><div class="kt"><h3>Claude Skill kiti</h3><span class="tg">Claude</span></div><p>Kendi skill'ini yazdır, yükle.</p></div></article><article class="kit" data-cat="claude" data-n="02" data-t="find-skills kiti" data-f="pdf/02_find-skills-rehberi.pdf" tabindex="0" role="button" aria-label="find-skills kiti önizle">
+<div class="kb"><div class="kt"><h3>Claude Skill kiti</h3><span class="tg">Claude</span></div><p>Kendi skill'ini yazdır, yükle.</p></div></article><article class="kit" data-cat="claude" data-k="find-skills, find skills, skill bul, claude" data-n="02" data-t="find-skills kiti" data-f="pdf/find-skills-kiti.pdf" tabindex="0" role="button" aria-label="find-skills kiti önizle">
 <div class="cv"><img src="img/k02-1.jpg" alt="find-skills kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
-<div class="kb"><div class="kt"><h3>find-skills kiti</h3><span class="tg">Claude</span></div><p>Doğru skill'i Claude bulsun.</p></div></article><article class="kit" data-cat="claude" data-n="03" data-t="sfx-sync kiti" data-f="pdf/03_sfx-sync-rehberi.pdf" tabindex="0" role="button" aria-label="sfx-sync kiti önizle">
+<div class="kb"><div class="kt"><h3>find-skills kiti</h3><span class="tg">Claude</span></div><p>Doğru skill'i Claude bulsun.</p></div></article><article class="kit" data-cat="ses" data-k="sound effect, ses efekti, sfx, sfx-sync, ses, müzik" data-n="03" data-t="sfx-sync kiti" data-f="pdf/sound-effect-sfx-sync-kiti.pdf" tabindex="0" role="button" aria-label="sfx-sync kiti önizle">
 <div class="cv"><img src="img/k03-1.jpg" alt="sfx-sync kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
-<div class="kb"><div class="kt"><h3>sfx-sync kiti</h3><span class="tg">Claude</span></div><p>Ses efektleri kareye otursun.</p></div></article><article class="kit" data-cat="anim" data-n="04" data-t="Viral animasyon kiti" data-f="pdf/04_viral-animasyon-rehberi.pdf" tabindex="0" role="button" aria-label="Viral animasyon kiti önizle">
+<div class="kb"><div class="kt"><h3>sfx-sync kiti</h3><span class="tg">Ses</span></div><p>Ses efektleri kareye otursun.</p></div></article><article class="kit" data-cat="anim" data-k="animasyon, viral, karakter, video" data-n="04" data-t="Viral animasyon kiti" data-f="pdf/animasyon-viral-animasyon-kiti.pdf" tabindex="0" role="button" aria-label="Viral animasyon kiti önizle">
 <div class="cv"><img src="img/k04-1.jpg" alt="Viral animasyon kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
-<div class="kb"><div class="kt"><h3>Viral animasyon kiti</h3><span class="tg">Animasyon</span></div><p>Karakterden kurguya tüm akış.</p></div></article><article class="kit" data-cat="anim" data-n="05" data-t="Yapay görünüm kiti" data-f="pdf/05_neden-yapay-rehberi.pdf" tabindex="0" role="button" aria-label="Yapay görünüm kiti önizle">
+<div class="kb"><div class="kt"><h3>Viral animasyon kiti</h3><span class="tg">Animasyon</span></div><p>Karakterden kurguya tüm akış.</p></div></article><article class="kit" data-cat="anim" data-k="animasyon, yapay görünüm, yapay, doğal" data-n="05" data-t="Yapay görünüm kiti" data-f="pdf/animasyon-yapay-gorunum-kiti.pdf" tabindex="0" role="button" aria-label="Yapay görünüm kiti önizle">
 <div class="cv"><img src="img/k05-1.jpg" alt="Yapay görünüm kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
-<div class="kb"><div class="kt"><h3>Yapay görünüm kiti</h3><span class="tg">Animasyon</span></div><p>Animasyonun neden yapay, düzelt.</p></div></article><article class="kit" data-cat="anim" data-n="06" data-t="Animasyon stilleri kiti" data-f="pdf/06_animasyon-stilleri-rehberi.pdf" tabindex="0" role="button" aria-label="Animasyon stilleri kiti önizle">
+<div class="kb"><div class="kt"><h3>Yapay görünüm kiti</h3><span class="tg">Animasyon</span></div><p>Animasyonun neden yapay, düzelt.</p></div></article><article class="kit" data-cat="anim" data-k="prompt, animasyon stilleri, stil, animasyon" data-n="06" data-t="Animasyon stilleri kiti" data-f="pdf/prompt-animasyon-stilleri-kiti.pdf" tabindex="0" role="button" aria-label="Animasyon stilleri kiti önizle">
 <div class="cv"><img src="img/k06-1.jpg" alt="Animasyon stilleri kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
-<div class="kb"><div class="kt"><h3>Animasyon stilleri kiti</h3><span class="tg">Animasyon</span></div><p>Tek görsel, sekiz stil.</p></div></article></div>
+<div class="kb"><div class="kt"><h3>Animasyon stilleri kiti</h3><span class="tg">Animasyon</span></div><p>Tek görsel, sekiz stil.</p></div></article><article class="kit" data-cat="anim" data-k="animasyon, karakter kartı, sahne şablonu, şablon, sahne prompt" data-n="07" data-t="Karakter + sahne şablonu" data-f="pdf/animasyon-karakter-sahne-sablonu.pdf" tabindex="0" role="button" aria-label="Karakter + sahne şablonu önizle">
+<div class="cv"><img src="img/k07-1.jpg" alt="Karakter + sahne şablonu kapağı" loading="lazy"><span class="peek">Önizle</span></div>
+<div class="kb"><div class="kt"><h3>Karakter + sahne şablonu</h3><span class="tg">Animasyon</span></div><p>Kartı doldur, 5 sahneyi kopyala.</p></div></article><article class="kit" data-cat="claude" data-k="openverse, telifsiz görsel, telifsiz ses, ses efekti, müzik, openverse-media, skill" data-n="08" data-t="Openverse kiti" data-f="pdf/openverse-telifsiz-medya-kiti.pdf" tabindex="0" role="button" aria-label="Openverse kiti önizle">
+<div class="cv"><img src="img/k08-1.jpg" alt="Openverse kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
+<div class="kb"><div class="kt"><h3>Openverse kiti</h3><span class="tg">Claude</span></div><p>Telifsiz görsel ve sesi Claude bulsun.</p></div></article><article class="kit" data-cat="claude" data-k="vercel-labs/skills, vercel, skills, npx skills, skills.sh, rehber, find-skills, skill" data-n="09" data-t="vercel-labs/skills kiti" data-f="pdf/vercel-labs-skills-kiti.pdf" tabindex="0" role="button" aria-label="vercel-labs/skills kiti önizle">
+<div class="cv"><img src="img/k09-1.jpg" alt="vercel-labs/skills kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
+<div class="kb"><div class="kt"><h3>vercel-labs/skills kiti</h3><span class="tg">Claude</span></div><p>Skill’leri tek komutla kur.</p></div></article></div>
 </section>
 
 <section id="nasil" class="wrap">
@@ -171,10 +184,16 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-c
 function gc(p,t){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+let cat='all';
+const nz=t=>(t||'').toLocaleLowerCase('tr').replace(/[ıi̇]/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const qi=document.getElementById('q'),nores=document.getElementById('nores');
+function applyF(){const q=nz(qi.value);let n=0;document.querySelectorAll('.kit').forEach(k=>{const hay=nz(k.dataset.k+' '+k.dataset.t+' '+k.querySelector('p').textContent);const ok=(cat==='all'||k.dataset.cat===cat)&&(!q||hay.includes(q));k.classList.toggle('hide',!ok);if(ok)n++});nores.hidden=n>0;const g=document.querySelector('.grid');if(g)g.scrollLeft=0}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- document.querySelectorAll('.kit').forEach(k=>k.classList.toggle('hide',b.dataset.f!=='all'&&k.dataset.cat!==b.dataset.f));
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));cat=b.dataset.f;applyF();
 });
+qi.addEventListener('input',applyF);
+let lastQ='';qi.addEventListener('change',()=>{const q=nz(qi.value);if(q&&q!==lastQ){lastQ=q;gc('arama-'+q,'Arama: '+qi.value.trim())}});
+{const u=new URLSearchParams(location.search).get('q');if(u){qi.value=u;applyF();document.getElementById('kitler').scrollIntoView()}}
 const md=document.getElementById('md'),mp=document.getElementById('mp');let last=null;
 function openKit(k){last=k;gc('kit-'+k.dataset.n+'-onizle',k.dataset.t+' · önizleme');document.getElementById('mt').textContent=k.dataset.t;
  mp.innerHTML=[1,2,3].map(i=>`<img src="img/k${k.dataset.n}-${i}.jpg" alt="${k.dataset.t} sayfa ${i}">`).join('');
