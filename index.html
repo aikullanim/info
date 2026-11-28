@@ -1,81 +1,189 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#03060F">
-<title>ai.kullanım · Yapay zekâyı daha iyi kullan</title>
-<meta name="description" content="Her gün AI ile geliştirmenin yöntemleri, modeller ve skill'ler. Ücretsiz PDF rehberler.">
-<meta property="og:title" content="ai.kullanım · Yapay zekâyı daha iyi kullan">
-<meta property="og:description" content="Her gün AI ile geliştirmenin yöntemleri, modeller ve skill'ler. Ücretsiz PDF rehberler.">
-<meta property="og:image" content="img/rakun.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2303060F'/><circle cx='16' cy='16' r='6' fill='%23FF6B35'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai.kullanım · Ücretsiz AI kitleri</title>
+<meta name="description" content="Videoyu izle, kiti aç, hemen yap. Hazır promptlar ve adım adım AI kitleri, ücretsiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050507;--card:#0E0F14;--line:rgba(255,255,255,.09);--tx:#F4F5F8;--mu:#9095A3;--or:#FF6B35;--or2:#FFB38F}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,.logo,.btn{font-family:'Space Grotesk',sans-serif}
+.glow{position:fixed;inset:-20% 0 auto;height:80vh;background:radial-gradient(50% 50% at 50% 0%,rgba(255,107,53,.16),transparent 70%);pointer-events:none;z-index:0}
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(960px,calc(100% - 24px));display:flex;align-items:center;gap:6px;padding:8px 8px 8px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(10,10,14,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.4px;margin-right:auto}
+.logo i{font-style:normal;color:var(--or)}
+nav .lk{font-size:14px;color:#C4C7D0;padding:9px 14px;border-radius:999px;transition:color .2s,background .2s}
+nav .lk:hover{color:#fff;background:rgba(255,255,255,.06)}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer;border:0}
+.btn.o{background:var(--or);color:#160700;box-shadow:0 8px 30px -8px rgba(255,107,53,.7)}
+.btn.o:hover{transform:translateY(-2px);background:#FF7D4D}
+.btn.g{background:rgba(255,255,255,.04);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.btn.g:hover{background:rgba(255,255,255,.09)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn .pl{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.btn .pl svg{width:10px;height:10px}
+/* hero */
+.hero{position:relative;z-index:1;text-align:center;padding:150px 20px 40px;max-width:900px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:#D6D8DE;padding:7px 14px 7px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);margin-bottom:28px}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(255,107,53,.18)}
+h1{font-size:clamp(44px,8.4vw,88px);line-height:.98;letter-spacing:-.045em;font-weight:700}
+h1 span,h2 span{display:block;background:linear-gradient(180deg,#FFD2BD,var(--or) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(16px,2.1vw,19px);color:var(--mu);margin:24px auto 34px;max-width:520px;line-height:1.5}
+.ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.with{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin-top:38px}
+.with small{font-size:13px;color:#6B7080;margin-right:4px}
+.with span{font-size:13px;font-weight:500;color:#D9DBE1;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025)}
+/* wall */
+.wall{position:relative;z-index:1;height:560px;margin-top:30px;overflow:hidden;perspective:1400px;-webkit-mask:linear-gradient(180deg,transparent,#000 18%,#000 70%,transparent);mask:linear-gradient(180deg,transparent,#000 18%,#000 70%,transparent)}
+.wi{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;width:max(1250px,120%);margin-left:50%;transform:translateX(-50%) rotateX(24deg) rotateZ(-9deg) translateY(-60px);transform-origin:center top}
+.wc{display:flex;flex-direction:column;gap:16px;animation:up 46s linear infinite}
+.wc:nth-child(even){animation-duration:58s;animation-direction:reverse}
+.wc img{border-radius:16px;border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 50px -20px #000;aspect-ratio:642/909;object-fit:cover;width:100%}
+@keyframes up{to{transform:translateY(-50%)}}
+/* sections */
+section{position:relative;z-index:1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hd{text-align:center;margin:110px auto 40px}
+h2{font-size:clamp(36px,6vw,62px);line-height:1;letter-spacing:-.04em;font-weight:700}
+h2 em{font-style:normal;color:#6B7080;display:block}
+.tabs{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);margin-top:28px}
+.tabs button{font:600 14px Inter;color:#C4C7D0;background:none;border:0;padding:9px 18px;border-radius:999px;cursor:pointer;transition:.2s}
+.tabs button.on{background:#fff;color:#0A0A0D}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.kit{cursor:pointer;outline:none;transition:opacity .35s,transform .35s}
+.kit.hide{display:none}
+.cv{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);aspect-ratio:642/909;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.cv img{width:100%;height:100%;object-fit:cover}
+.peek{position:absolute;left:50%;bottom:18px;transform:translate(-50%,10px);opacity:0;font:700 14px 'Space Grotesk';background:#fff;color:#0A0A0D;padding:10px 18px;border-radius:999px;transition:.3s}
+.kit:hover .cv,.kit:focus-visible .cv{transform:translateY(-6px);border-color:rgba(255,107,53,.55);box-shadow:0 30px 60px -25px rgba(255,107,53,.45)}
+.kit:hover .peek,.kit:focus-visible .peek{opacity:1;transform:translate(-50%,0)}
+.kb{padding:16px 4px 0}
+.kt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kt h3{font-size:19px;letter-spacing:-.3px}
+.tg{font-size:12px;font-weight:600;color:var(--or2);padding:4px 10px;border-radius:999px;background:rgba(255,107,53,.1);white-space:nowrap}
+.kb p{font-size:14.5px;color:var(--mu);margin-top:5px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.st{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));padding:26px}
+.st .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,107,53,.12);color:var(--or);display:grid;place-items:center;margin-bottom:40px}
+.st .ic svg{width:22px;height:22px}
+.st h3{font-size:22px;letter-spacing:-.4px}
+.st p{color:var(--mu);font-size:15px;margin-top:6px;line-height:1.45}
+/* end */
+.end{text-align:center;padding:120px 20px 60px}
+.soc{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:34px}
+.soc a{display:inline-flex;align-items:center;gap:10px;font:600 15px Inter;padding:12px 20px 12px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);transition:.2s}
+.soc a:hover{border-color:rgba(255,107,53,.6);background:rgba(255,107,53,.08)}
+.soc svg{width:20px;height:20px;color:var(--or)}
+.dm{display:inline-flex;align-items:center;gap:10px;margin-top:46px;font-size:14px;color:var(--mu);padding:10px 16px;border-radius:14px;border:1px dashed rgba(255,255,255,.14)}
+.dm a{color:#fff;font-weight:600;border-bottom:1px solid var(--or)}
+footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-content:space-between;max-width:1120px;margin:0 auto;font-size:13px;color:#6B7080;position:relative;z-index:1}
+/* modal */
+.md{position:fixed;inset:0;z-index:100;background:rgba(3,3,5,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.md.on{display:flex}
+.mh{width:min(980px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.mh h3{font-size:22px;letter-spacing:-.4px}
+.x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font-size:20px;cursor:pointer;flex:none}
+.pages{width:min(980px,100%);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.pages img{flex:0 0 min(300px,78vw);min-width:0;border-radius:16px;scroll-snap-align:center;border:1px solid rgba(255,255,255,.1)}
+.ma{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:860px){
+ nav .lk{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .kt{flex-direction:column;align-items:flex-start;gap:6px}
+ .kt h3{font-size:16px} .kb p{font-size:13.5px}
+ .steps{grid-template-columns:1fr} .st .ic{margin-bottom:22px}
+ .wall{height:380px} .wi{width:900px;gap:10px} .wc{gap:10px}
+ .hero{padding-top:120px}
+ footer{flex-direction:column;gap:6px;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.wc{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style></head>
 <body>
-<div class="bgfx" aria-hidden="true"><div class="vortex"></div><div class="rings"></div><div class="core"></div><div class="grain"></div></div>
-<header>
- <nav class="wrap nav" aria-label="Ana menü">
-  <a class="logo" href="./">ai<i>.</i>kullanım</a>
-  <ul>
-   <li class="hide-m"><a href="./" aria-current="page">Ana sayfa</a></li>
-   <li><a href="rehberler.html">Rehberler</a></li>
-   <li><a class="cta" href="https://www.instagram.com/ai.kullanim">Takip et</a></li>
-  </ul>
- </nav>
+<div class="glow" aria-hidden="true"></div>
+<nav aria-label="Ana menü"><a class="logo" href="#top">ai<i>.</i>kullanım</a>
+<a class="lk" href="#kitler">Kitler</a><a class="lk" href="#nasil">Nasıl</a><a class="lk" href="#iletisim">İletişim</a>
+<a class="btn o sm" href="https://www.instagram.com/ai.kullanim">Takip et</a></nav>
+
+<header class="hero" id="top">
+<a class="pill" href="#kitler"><b></b>Yeni: 6 ücretsiz aksiyon kiti ↓</a>
+<h1>Videoyu izle.<span>Kiti aç, hemen yap.</span></h1>
+<p class="sub">Hazır promptlar, tıklanabilir linkler, şipşak adımlar. Hepsi ücretsiz.</p>
+<div class="ctas"><a class="btn o" href="#kitler">Kitleri gör</a><a class="btn g" href="https://www.instagram.com/ai.kullanim"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>Videoları izle</a></div>
+<div class="with"><small>Kitlerdeki araçlar</small><span>Claude</span><span>Claude Code</span><span>Gemini</span><span>Google Flow</span><span>Kling</span><span>ElevenLabs</span><span>CapCut</span></div>
 </header>
 
-<main class="wrap">
- <div class="notice" role="note"><span class="dot" aria-hidden="true"></span><span><b>DM'lerimiz şu an kısıtlı.</b> Yorum yazanlara PDF gönderemiyoruz; tüm rehberler <a href="rehberler.html">burada</a>. Soruların için <a href="https://www.instagram.com/gelisim.si">@gelisim.si</a> hesabından yaz.</span></div>
- <div class="hero">
-  <div class="txt">
-   <span class="kick mono"><i></i>HER GÜN YENİ VİDEO</span>
-   <h1>Yapay zekâyla<br><i>geliştirmenin</i><br>kısa yolu.</h1>
-   <p>AI ile geliştirme yapmanın yöntemlerini, yeni <b>modelleri</b> ve <b>skill'leri</b> her gün kısa videolarla konuşuyoruz. Çalışan kısmı <b>ücretsiz rehberlere</b> koyuyoruz.</p>
-   <div class="ctas"><a class="btn o" href="rehberler.html">Ücretsiz rehberler →</a><a class="btn g" href="https://www.instagram.com/ai.kullanim">@ai.kullanim'ı takip et</a></div>
-   <div class="stats"><div><b>6</b>ücretsiz rehber</div><div><b>28</b>sayfa içerik</div><div><b>Her gün</b>yeni video</div></div>
-  </div>
-  <div class="pic"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">kabadayi_rakun.mp4</span></div><img src="img/rakun.jpg" alt="ai.kullanım videolarındaki kabadayı rakun karakteri" width="900" height="750"></div></div>
- </div>
+<div class="wall" aria-hidden="true"><div class="wi"><div class="wc"><img src="img/k04-1.jpg" alt="" loading="lazy"><img src="img/k04-3.jpg" alt="" loading="lazy"><img src="img/k02-2.jpg" alt="" loading="lazy"><img src="img/k04-1.jpg" alt="" loading="lazy"><img src="img/k04-3.jpg" alt="" loading="lazy"><img src="img/k02-2.jpg" alt="" loading="lazy"></div><div class="wc"><img src="img/k01-2.jpg" alt="" loading="lazy"><img src="img/k06-3.jpg" alt="" loading="lazy"><img src="img/k04-2.jpg" alt="" loading="lazy"><img src="img/k01-2.jpg" alt="" loading="lazy"><img src="img/k06-3.jpg" alt="" loading="lazy"><img src="img/k04-2.jpg" alt="" loading="lazy"></div><div class="wc"><img src="img/k06-1.jpg" alt="" loading="lazy"><img src="img/k01-1.jpg" alt="" loading="lazy"><img src="img/k01-3.jpg" alt="" loading="lazy"><img src="img/k06-1.jpg" alt="" loading="lazy"><img src="img/k01-1.jpg" alt="" loading="lazy"><img src="img/k01-3.jpg" alt="" loading="lazy"></div><div class="wc"><img src="img/k05-1.jpg" alt="" loading="lazy"><img src="img/k05-3.jpg" alt="" loading="lazy"><img src="img/k05-2.jpg" alt="" loading="lazy"><img src="img/k05-1.jpg" alt="" loading="lazy"><img src="img/k05-3.jpg" alt="" loading="lazy"><img src="img/k05-2.jpg" alt="" loading="lazy"></div><div class="wc"><img src="img/k03-2.jpg" alt="" loading="lazy"><img src="img/k03-1.jpg" alt="" loading="lazy"><img src="img/k03-3.jpg" alt="" loading="lazy"><img src="img/k03-2.jpg" alt="" loading="lazy"><img src="img/k03-1.jpg" alt="" loading="lazy"><img src="img/k03-3.jpg" alt="" loading="lazy"></div><div class="wc"><img src="img/k02-1.jpg" alt="" loading="lazy"><img src="img/k06-2.jpg" alt="" loading="lazy"><img src="img/k02-3.jpg" alt="" loading="lazy"><img src="img/k02-1.jpg" alt="" loading="lazy"><img src="img/k06-2.jpg" alt="" loading="lazy"><img src="img/k02-3.jpg" alt="" loading="lazy"></div></div></div>
 
- <section aria-labelledby="ne">
-  <span class="label mono">// NE YAPIYORUZ</span>
-  <h2 class="h2" id="ne">Üç şey, <i>her gün.</i></h2>
-  <div class="vals">
-   <div class="val glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FF8A5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><h3>Videolar</h3><p>AI ile geliştirmenin yöntemleri, yeni modeller ve skill'ler. Kısa ve uygulamalı.</p></div>
-   <div class="val glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FF8A5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg></div><h3>Ücretsiz rehberler</h3><p>Videodaki her şey adım adım PDF'te. Kayıt yok, form yok.</p></div>
-   <div class="val glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FF8A5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div><h3>Hazır prompt</h3><p>Kopyala, turuncu yerleri kendine göre değiştir, kullan.</p></div>
-  </div>
- </section>
+<section id="kitler" class="wrap">
+<div class="hd rv"><h2>Altı kit.<em>Hepsi ücretsiz.</em></h2>
+<div class="tabs" role="tablist"><button class="on" data-f="all">Hepsi</button><button data-f="claude">Claude</button><button data-f="anim">Animasyon</button></div></div>
+<div class="grid"><article class="kit" data-cat="claude" data-n="01" data-t="Claude Skill kiti" data-f="pdf/01_claude-skill-rehberi.pdf" tabindex="0" role="button" aria-label="Claude Skill kiti önizle">
+<div class="cv"><img src="img/k01-1.jpg" alt="Claude Skill kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
+<div class="kb"><div class="kt"><h3>Claude Skill kiti</h3><span class="tg">Claude</span></div><p>Kendi skill'ini yazdır, yükle.</p></div></article><article class="kit" data-cat="claude" data-n="02" data-t="find-skills kiti" data-f="pdf/02_find-skills-rehberi.pdf" tabindex="0" role="button" aria-label="find-skills kiti önizle">
+<div class="cv"><img src="img/k02-1.jpg" alt="find-skills kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
+<div class="kb"><div class="kt"><h3>find-skills kiti</h3><span class="tg">Claude</span></div><p>Doğru skill'i Claude bulsun.</p></div></article><article class="kit" data-cat="claude" data-n="03" data-t="sfx-sync kiti" data-f="pdf/03_sfx-sync-rehberi.pdf" tabindex="0" role="button" aria-label="sfx-sync kiti önizle">
+<div class="cv"><img src="img/k03-1.jpg" alt="sfx-sync kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
+<div class="kb"><div class="kt"><h3>sfx-sync kiti</h3><span class="tg">Claude</span></div><p>Ses efektleri kareye otursun.</p></div></article><article class="kit" data-cat="anim" data-n="04" data-t="Viral animasyon kiti" data-f="pdf/04_viral-animasyon-rehberi.pdf" tabindex="0" role="button" aria-label="Viral animasyon kiti önizle">
+<div class="cv"><img src="img/k04-1.jpg" alt="Viral animasyon kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
+<div class="kb"><div class="kt"><h3>Viral animasyon kiti</h3><span class="tg">Animasyon</span></div><p>Karakterden kurguya tüm akış.</p></div></article><article class="kit" data-cat="anim" data-n="05" data-t="Yapay görünüm kiti" data-f="pdf/05_neden-yapay-rehberi.pdf" tabindex="0" role="button" aria-label="Yapay görünüm kiti önizle">
+<div class="cv"><img src="img/k05-1.jpg" alt="Yapay görünüm kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
+<div class="kb"><div class="kt"><h3>Yapay görünüm kiti</h3><span class="tg">Animasyon</span></div><p>Animasyonun neden yapay, düzelt.</p></div></article><article class="kit" data-cat="anim" data-n="06" data-t="Animasyon stilleri kiti" data-f="pdf/06_animasyon-stilleri-rehberi.pdf" tabindex="0" role="button" aria-label="Animasyon stilleri kiti önizle">
+<div class="cv"><img src="img/k06-1.jpg" alt="Animasyon stilleri kiti kapağı" loading="lazy"><span class="peek">Önizle</span></div>
+<div class="kb"><div class="kt"><h3>Animasyon stilleri kiti</h3><span class="tg">Animasyon</span></div><p>Tek görsel, sekiz stil.</p></div></article></div>
+</section>
 
- <section aria-labelledby="son">
-  <span class="label mono">// SON EKLENENLER</span>
-  <h2 class="h2" id="son">Son <i>rehberler</i></h2>
-  <div class="guides"><article class="g glass"><div class="cv"><div class="meta mono"><b>REHBER_06</b><span>6 SAYFA · PDF</span></div><div class="shot"><img src="img/stiller.jpg" alt="Aynı araba sahnesinin 8 farklı stildeki hali" loading="lazy"></div></div>
-<div class="b"><h3>Animasyon stilleri kiti</h3><p>Tek görseli farklı stillere çevir. Her stilin kopyala-yapıştır promptu, örnek görseli ve canlandırma promptu.</p><div class="chips"><span>Glow Sketch</span><span>Çizgi Roman</span><span>Piksel</span><span>+5 stil</span></div><div class="acts"><a class="btn o" href="pdf/06_animasyon-stilleri-rehberi.pdf" target="_blank" rel="noopener">PDF'i aç ↗</a><a class="btn g" href="pdf/06_animasyon-stilleri-rehberi.pdf" download aria-label="Animasyon stilleri kiti PDF'ini indir">İndir</a></div></div></article><article class="g glass"><div class="cv"><div class="meta mono"><b>REHBER_05</b><span>5 SAYFA · PDF</span></div><div class="shot"><img src="img/kedi-rakun.jpg" alt="Kusursuz pembe kedi ve kusurlu kabadayı rakun yan yana" loading="lazy"></div></div>
-<div class="b"><h3>Yapay görünüm düzeltme kiti</h3><p>Videon yapay mı duruyor? Hızlı kontrol listesi, her sorun için hazır düzeltme promptu ve video analiz promptu.</p><div class="chips"><span>Kusur ekle</span><span>Hızı kır</span><span>Sessizlik</span><span>Zıtlık</span></div><div class="acts"><a class="btn o" href="pdf/05_neden-yapay-rehberi.pdf" target="_blank" rel="noopener">PDF'i aç ↗</a><a class="btn g" href="pdf/05_neden-yapay-rehberi.pdf" download aria-label="Yapay görünüm düzeltme kiti PDF'ini indir">İndir</a></div></div></article><article class="g glass"><div class="cv"><div class="meta mono"><b>REHBER_04</b><span>6 SAYFA · PDF</span></div><div class="shot"><img src="img/rakun.jpg" alt="Kabadayı rakun karakteri" loading="lazy"></div></div>
-<div class="b"><h3>Viral animasyon kiti</h3><p>Karakter, görsel, video, ses, kurgu. Her adımın araç linki ve hazır promptu; senaryo şablonu ve paylaşmadan önce kontrol listesi.</p><div class="chips"><span>Claude</span><span>Nano Banana</span><span>Veo / Kling</span><span>ElevenLabs</span><span>CapCut</span></div><div class="acts"><a class="btn o" href="pdf/04_viral-animasyon-rehberi.pdf" target="_blank" rel="noopener">PDF'i aç ↗</a><a class="btn g" href="pdf/04_viral-animasyon-rehberi.pdf" download aria-label="Viral animasyon kiti PDF'ini indir">İndir</a></div></div></article></div>
-  <div class="ctas"><a class="btn g" href="rehberler.html">Tüm rehberleri gör (6) →</a></div>
- </section>
-
- <section id="takip" aria-labelledby="takip-h">
-  <span class="label mono">// TAKİP</span>
-  <h2 class="h2" id="takip-h">Her yerde <i>@ai.kullanim</i></h2>
-  <p class="lead">Yeni bir araç ya da model çıktığı gün videosu gelir.</p>
-  <div class="socials">
- <a class="so glass" href="https://www.instagram.com/ai.kullanim"><span class="ic" style="background:linear-gradient(135deg,#FF6B35,#E1306C 55%,#8B5CF6)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span><span><span class="nm">Instagram</span><span class="u mono">@ai.kullanim</span></span><span class="go" aria-hidden="true">→</span></a>
- <a class="so glass" href="https://www.youtube.com/@ai.kullanim"><span class="ic" style="background:#E62117"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span><span class="nm">YouTube</span><span class="u mono">@ai.kullanim</span></span><span class="go" aria-hidden="true">→</span></a>
- <a class="so glass" href="https://www.tiktok.com/@ai.kullanim"><span class="ic" style="background:#1a1f2b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5H14"/><path d="M14 3c.5 2.5 2.5 4.5 5 5"/></svg></span><span><span class="nm">TikTok</span><span class="u mono">@ai.kullanim</span></span><span class="go" aria-hidden="true">→</span></a>
-</div>
- </section>
- <section id="iletisim" aria-labelledby="ilet-h"><div class="contact">
- <div><h2 id="ilet-h">Sorun mu var?</h2><p>ai.kullanım DM'leri şu an kısıtlı. Sorularını <b>@gelisim.si</b> hesabına yaz, oradan dönüyoruz.</p></div>
- <a class="btn o" href="https://www.instagram.com/gelisim.si">@gelisim.si'ye yaz →</a>
+<section id="nasil" class="wrap">
+<div class="hd rv"><h2>İzle. Aç.<em>Yapıştır.</em></h2></div>
+<div class="steps">
+<div class="st rv"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><h3>İzle</h3><p>Instagram, YouTube ya da TikTok'ta videoyu izle.</p></div>
+<div class="st rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div><h3>Kiti aç</h3><p>Araç linkleri ve adımlar tek sayfada.</p></div>
+<div class="st rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></div><h3>Yapıştır</h3><p>Promptu kopyala, turuncu yeri değiştir, bitti.</p></div>
 </div></section>
-</main>
-<footer><div class="wrap"><span class="logo" style="font-size:16px">ai<i>.</i>kullanım</span><span class="mono" style="font-size:12.5px">Rehberler ücretsizdir · İletişim: <a href="https://www.instagram.com/gelisim.si">@gelisim.si</a></span></div></footer>
-</body>
-</html>
+
+<section class="end" id="iletisim">
+<h2 class="rv">Her gün<span>yeni bir AI aracı.</span></h2>
+<div class="soc rv">
+<a href="https://www.instagram.com/ai.kullanim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram</a>
+<a href="https://www.youtube.com/@ai.kullanim"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>YouTube</a>
+<a href="https://www.tiktok.com/@ai.kullanim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5H14"/><path d="M14 3c.5 2.5 2.5 4.5 5 5"/></svg>TikTok</a></div>
+<div class="dm rv">DM'ler kısıtlı · Sorular için <a href="https://www.instagram.com/gelisim.si">@gelisim.si</a></div>
+</section>
+<footer><span>ai.kullanım</span><span>Kitler ücretsizdir.</span></footer>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="mh"><h3 id="mt"></h3><button class="x" id="mx" aria-label="Kapat">✕</button></div>
+<div class="pages" id="mp"></div>
+<div class="ma"><a class="btn o" id="mo" href="#" target="_blank" rel="noopener">PDF'i aç ↗</a><a class="btn g" id="md2" href="#" download>İndir</a></div>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.kit').forEach(k=>k.classList.toggle('hide',b.dataset.f!=='all'&&k.dataset.cat!==b.dataset.f));
+});
+const md=document.getElementById('md'),mp=document.getElementById('mp');let last=null;
+function openKit(k){last=k;document.getElementById('mt').textContent=k.dataset.t;
+ mp.innerHTML=[1,2,3].map(i=>`<img src="img/k${k.dataset.n}-${i}.jpg" alt="${k.dataset.t} sayfa ${i}">`).join('');
+ document.getElementById('mo').href=k.dataset.f;document.getElementById('md2').href=k.dataset.f;
+ md.classList.add('on');document.body.style.overflow='hidden';document.getElementById('mx').focus();}
+function closeKit(){md.classList.remove('on');document.body.style.overflow='';last&&last.focus();}
+document.querySelectorAll('.kit').forEach(k=>{k.onclick=()=>openKit(k);k.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openKit(k)}}});
+document.getElementById('mx').onclick=closeKit;
+md.onclick=e=>{if(e.target===md)closeKit()};
+document.addEventListener('keydown',e=>{if(!md.classList.contains('on'))return;
+ if(e.key==='Escape')closeKit();
+ if(e.key==='ArrowRight')mp.scrollBy({left:316,behavior:'smooth'});
+ if(e.key==='ArrowLeft')mp.scrollBy({left:-316,behavior:'smooth'});});
+</script>
+</body></html>
