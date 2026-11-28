@@ -107,7 +107,7 @@ return '<div class="k"><img src="'+k.img+'" alt="" loading="lazy"><div><div clas
 function refresh(){
 el('dot').className='dot ld';
 var jobs=[get('TOTAL').then(function(v){if(v){el('vT').textContent=fmt(v.c);el('vU').textContent='tekil: '+fmt(v.u)}return v})];
-kits.forEach(function(k){data[k.n]=data[k.n]||{};[['l','begeni-'],['d','indir-'],['o','pdfac-'],['p','onizle-']].forEach(function(m){jobs.push(get(m[1]+k.n).then(function(v){if(v)data[k.n][m[0]]=v.c;return v}))})});
+kits.forEach(function(k){data[k.n]=data[k.n]||{};[['l','begeni-'+k.n],['d','kit-'+k.n+'-indir'],['o','kit-'+k.n+'-pdf-ac'],['p','kit-'+k.n+'-onizle']].forEach(function(m){jobs.push(get(m[1]).then(function(v){if(v)data[k.n][m[0]]=v.c;return v}))})});
 Promise.all(jobs).then(function(res){var bad=res.every(function(r){return r===null});el('err').style.display=bad?'block':'none';render();el('dot').className='dot';el('upd').textContent='Güncellendi: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})});
 }
 /* --- ziyaret grafiği --- */
