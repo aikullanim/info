@@ -1,0 +1,33 @@
+# aikullanim.com
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://aikullanim.com%{REQUEST_URI} [L,R=301]
+# www -> non-www
+RewriteCond %{HTTP_HOST} ^www\.aikullanim\.com$ [NC]
+RewriteRule ^ https://aikullanim.com%{REQUEST_URI} [L,R=301]
+# do not serve repository internals
+RewriteRule (^|/)\.git(/|$) - [R=404,L]
+RewriteRule ^README\.md$ - [R=404,L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/ld+json image/svg+xml text/plain application/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 10 minutes"
+ExpiresByType text/css "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType application/pdf "access plus 1 week"
+</IfModule>

@@ -1,8 +1,17 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ai.kullanım · Ücretsiz AI kitleri</title>
-<meta name="description" content="Videoyu izle, kiti aç, hemen yap. Sade, ücretsiz AI kitleri.">
+<title>ai.kullanım | Ücretsiz AI Kitleri ve Claude Skill Rehberleri</title>
+<meta name="description" content="Ücretsiz AI kitleri: Claude skill kurulumu, AI animasyon promptları, ses efekti ve telifsiz medya. Videoyu izle, kiti aç, komutu yapıştır, hemen yap.">
+<link rel="canonical" href="https://aikullanim.com/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ai.kullanım"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="ai.kullanım | Ücretsiz AI Kitleri ve Claude Skill Rehberleri"><meta property="og:description" content="Ücretsiz AI kitleri: Claude skill kurulumu, AI animasyon promptları, ses efekti ve telifsiz medya. Videoyu izle, kiti aç, komutu yapıştır, hemen yap."><meta property="og:url" content="https://aikullanim.com/">
+<meta property="og:image" content="https://aikullanim.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ai.kullanım | Ücretsiz AI Kitleri ve Claude Skill Rehberleri"><meta name="twitter:description" content="Ücretsiz AI kitleri: Claude skill kurulumu, AI animasyon promptları, ses efekti ve telifsiz medya. Videoyu izle, kiti aç, komutu yapıştır, hemen yap."><meta name="twitter:image" content="https://aikullanim.com/img/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="img/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="theme-color" content="#050507">
+<link rel="stylesheet" href="assets/shared.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aikullanim.com/#org", "name": "ai.kullanım", "url": "https://aikullanim.com/", "logo": {"@type": "ImageObject", "url": "https://aikullanim.com/img/icon-512.png"}, "sameAs": ["https://www.youtube.com/@ai.kullanim", "https://www.tiktok.com/@ai.kullanim", "https://www.instagram.com/ai.kullanim"]}, {"@type": "WebSite", "@id": "https://aikullanim.com/#web", "url": "https://aikullanim.com/", "name": "ai.kullanım", "inLanguage": "tr", "publisher": {"@id": "https://aikullanim.com/#org"}, "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://aikullanim.com/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}, {"@type": "WebPage", "@id": "https://aikullanim.com/#page", "url": "https://aikullanim.com/", "name": "ai.kullanım | Ücretsiz AI Kitleri ve Claude Skill Rehberleri", "description": "Ücretsiz AI kitleri: Claude skill kurulumu, AI animasyon promptları, ses efekti ve telifsiz medya. Videoyu izle, kiti aç, komutu yapıştır, hemen yap.", "inLanguage": "tr", "isPartOf": {"@id": "https://aikullanim.com/#web"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://aikullanim.com/img/og.jpg"}}, {"@type": "ItemList", "name": "Ücretsiz AI kitleri", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Telefondan skill kurulum kiti", "description": "Bilgisayarsız, telefondan skill kur."}, {"@type": "ListItem", "position": 2, "name": "TREND · last30days kiti", "description": "Son 30 günde ne patladı, Claude bulsun."}, {"@type": "ListItem", "position": 3, "name": "Claude Skill kiti", "description": "Kendi skill'ini yazdır, yükle."}, {"@type": "ListItem", "position": 4, "name": "find-skills kiti", "description": "Doğru skill'i Claude bulsun."}, {"@type": "ListItem", "position": 5, "name": "sfx-sync kiti", "description": "Ses efektleri kareye otursun."}, {"@type": "ListItem", "position": 6, "name": "Viral animasyon kiti", "description": "Karakterden kurguya tüm akış."}, {"@type": "ListItem", "position": 7, "name": "Yapay görünüm kiti", "description": "Animasyonun neden yapay, düzelt."}, {"@type": "ListItem", "position": 8, "name": "Animasyon stilleri kiti", "description": "Tek görsel, sekiz stil."}, {"@type": "ListItem", "position": 9, "name": "Karakter + sahne şablonu", "description": "Kartı doldur, 5 sahneyi kopyala."}, {"@type": "ListItem", "position": 10, "name": "Openverse kiti", "description": "Telifsiz görsel ve sesi Claude bulsun."}, {"@type": "ListItem", "position": 11, "name": "vercel-labs/skills kiti", "description": "Skill’leri tek komutla kur."}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -14,12 +23,6 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 h1,h2,h3,.logo,.btn{font-family:'Space Grotesk',sans-serif}
 .glow{position:fixed;inset:-20% 0 auto;height:80vh;background:radial-gradient(50% 50% at 50% 0%,rgba(255,107,53,.16),transparent 70%);pointer-events:none;z-index:0}
-/* nav */
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(960px,calc(100% - 24px));display:flex;align-items:center;gap:6px;padding:8px 8px 8px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(10,10,14,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.logo{font-weight:700;font-size:19px;letter-spacing:-.4px;margin-right:auto}
-.logo i{font-style:normal;color:var(--or)}
-nav .lk{font-size:14px;color:#C4C7D0;padding:9px 14px;border-radius:999px;transition:color .2s,background .2s}
-nav .lk:hover{color:#fff;background:rgba(255,255,255,.06)}
 .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer;border:0}
 .btn.o{background:var(--or);color:#160700;box-shadow:0 8px 30px -8px rgba(255,107,53,.7)}
 .btn.o:hover{transform:translateY(-2px);background:#FF7D4D}
@@ -90,7 +93,6 @@ h2 em{font-style:normal;color:#6B7080;display:block}
 .dm{display:inline-flex;align-items:center;gap:12px;margin-top:46px;font-size:17px;font-weight:700;color:#fff;padding:16px 24px;border-radius:16px;border:2px solid var(--or);background:rgba(255,107,53,.16);box-shadow:0 0 0 4px rgba(255,107,53,.12),0 10px 34px rgba(255,107,53,.28)}.dm .dmi{font-size:22px;line-height:1}
 .dm a{color:var(--or2);font-weight:800;border-bottom:2px solid var(--or)}
 .sm-sec{text-align:center;padding:30px 20px 70px;position:relative;z-index:1}.sm-sec h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}.sm-sec p{color:var(--mu);font-size:15px}.sm-sec .soc{margin-top:24px}
-footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-content:space-between;max-width:1120px;margin:0 auto;font-size:13px;color:#6B7080;position:relative;z-index:1}
 /* modal */
 .md{position:fixed;inset:0;z-index:100;background:rgba(3,3,5,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 .md.on{display:flex}
@@ -103,14 +105,12 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-c
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (max-width:860px){
- nav .lk{display:none}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
  .kt{flex-direction:column;align-items:flex-start;gap:6px}
  .kt h3{font-size:16px} .kb p{font-size:13.5px}
  .steps{grid-template-columns:1fr} .st .ic{margin-bottom:22px}
  .wall{height:380px} .wi{width:900px;gap:10px} .wc{gap:10px}
  .hero{padding-top:120px}
- footer{flex-direction:column;gap:6px;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){.wc{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
@@ -129,8 +129,8 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-c
 .yt-play svg{width:22px;height:22px;fill:#fff;margin-left:2px}
 .yt-bd{position:relative;z-index:1;padding:26px 26px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .yt-ey{font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.1em;color:#FFD23F;text-transform:uppercase}
-.yt-bd h3{font-size:clamp(20px,2.6vw,26px);line-height:1.15;margin:0}
-.yt-bd h3 em{font-style:normal;background:linear-gradient(90deg,#FFD23F,#FF6B35);-webkit-background-clip:text;background-clip:text;color:transparent}
+.yt-bd h2{font-size:clamp(20px,2.6vw,26px);line-height:1.15;margin:0}
+.yt-bd h2 em{font-style:normal;background:linear-gradient(90deg,#FFD23F,#FF6B35);-webkit-background-clip:text;background-clip:text;color:transparent}
 .yt-bd p{margin:0;color:var(--mu);font-size:14.5px;line-height:1.5}
 .yt-bt{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
 .yt-bt a,.yt-bt button{display:inline-flex;align-items:center;gap:8px;font:700 14px 'Space Grotesk',sans-serif;padding:11px 16px;border-radius:999px;border:0;cursor:pointer;color:#fff;transition:transform .2s,box-shadow .2s,filter .2s}
@@ -149,12 +149,14 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-c
 @media (max-width:760px){.yt{grid-template-columns:1fr}.yt-th{min-height:0;aspect-ratio:16/9}.yt-th:after{background:linear-gradient(0deg,#0E0F14 0%,transparent 45%)}.yt-bd{padding:20px}}
 @media (prefers-reduced-motion:reduce){.yt:before,.yt-soon i,.yt-bell svg,.yt-like svg{animation:none!important}}
 </style>
+<style>.rtxt{max-width:700px;margin:0 auto 26px;text-align:center;color:var(--mu);line-height:1.75;font-size:15.5px;padding:0 4px}#rehber .rc-grid{margin-top:8px}#rehber .rc h3{font-family:'Space Grotesk',sans-serif}</style>
 </head>
 <body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
 <div class="glow" aria-hidden="true"></div>
-<nav aria-label="Ana menü"><a class="logo" href="#top">ai<i>.</i>kullanım</a>
-<a class="lk" href="#kitler">Kitler</a><a class="lk" href="#nasil">Nasıl</a><a class="lk" href="#iletisim">İletişim</a></nav>
+<nav aria-label="Ana menü"><a class="logo" href="#top">ai<i>.</i>kullanım</a><div class="nl" id="mn"><a class="lk" href="#kitler">Kitler</a><a class="lk" href="#nasil">Nasıl</a><a class="lk" href="rehber/">Rehber</a><a class="lk" href="rehber/sik-sorulan-sorular/">SSS</a><a class="lk" href="#iletisim">İletişim</a></div><button class="mb" type="button" aria-expanded="false" aria-controls="mn" aria-label="Menüyü aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav>
 
+<main id="icerik">
 <header class="hero" id="top">
 <a class="pill" href="#kitler"><b></b>Yeni: onlarca ücretsiz aksiyon kiti ↓</a>
 <h1>Videoyu izle.<span>Kiti aç, hemen yap.</span></h1>
@@ -164,7 +166,7 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-c
 <div class="yt-th"><img src="img/bocek-anime.jpg" alt="Böceği nasıl anime yaptım? %100 ücretsiz" width="1280" height="720" loading="lazy"><span class="yt-soon"><i></i>ÇOK YAKINDA</span></div>
 <div class="yt-bd">
 <span class="yt-ey">YouTube'da çok yakında</span>
-<h3>Böceği nasıl anime yaptık? <em>%100 ücretsiz.</em></h3>
+<h2>Böceği nasıl anime yaptık? <em>%100 ücretsiz.</em></h2>
 <p>Videoyu ilk sen izle. Kanala abone ol, bildirimi aç, yayınlandığında haberin olsun.</p>
 <div class="yt-bt">
 <a class="yt-sub" href="https://www.youtube.com/@ai.kullanim?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>Abone ol</a>
@@ -213,6 +215,18 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-c
 <div class="st rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></div><h3>Yapıştır</h3><p>Promptu kopyala, turuncu yeri değiştir, bitti.</p></div>
 </div></section>
 
+<section id="rehber" class="wrap">
+<div class="hd rv"><h2>Kısa rehberler.<em>Skill'i öğren.</em></h2></div>
+<p class="rv rtxt">ai.kullanım, Claude skill'leri, AI animasyon, ses efekti ve telifsiz medya için ücretsiz kitler hazırlıyor. Her kit kısa bir PDF rehberdir: araç, link ve kopyalayıp yapıştıracağın komut. Skill'in ne olduğunu, nasıl kurulacağını ve hangi kitin işine yarayacağını aşağıdaki rehberlerden öğrenebilirsin.</p>
+<div class="rc-grid rv">
+<a class="rc" href="rehber/skill-nedir/"><small>Başlangıç</small><h3>Claude Skill nedir?</h3><p>Ne işe yarar, nasıl çalışır, ne zaman kullanılır? Üç dakikada öğren.</p><span class="go">Oku →</span></a>
+<a class="rc" href="rehber/skill-nasil-kurulur/"><small>Kurulum</small><h3>Claude Skill nasıl kurulur?</h3><p>Uygulama, Claude Code, telefon ve tek komutla kurulum yolları.</p><span class="go">Oku →</span></a>
+<a class="rc" href="rehber/skill-tanitimlari/"><small>Kit önerileri</small><h3>Skill ve kit tanıtımları</h3><p>İhtiyacına göre gruplanmış kısa tanıtımlar.</p><span class="go">Oku →</span></a>
+<a class="rc" href="rehber/sik-sorulan-sorular/"><small>SSS</small><h3>Sık sorulan sorular</h3><p>Ücret, güvenlik, kurulum ve iletişim hakkında kısa cevaplar.</p><span class="go">Oku →</span></a>
+</div>
+<p class="rv rtxt" style="margin-top:6px"><a href="rehber/" style="color:var(--or2);font-weight:700">Tüm rehberleri gör →</a></p>
+</section>
+
 <section class="end" id="iletisim">
 <h2 class="rv">Her gün<span>yeni bir AI aracı.</span></h2>
 <div class="soc rv">
@@ -230,7 +244,16 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-c
 <a href="https://www.instagram.com/ai.kullanim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram · ai.kullanim</a>
 </div>
 </section>
-<footer><span>ai.kullanım</span><span>Kitler ücretsizdir.</span></footer>
+</main>
+<footer class="ft">
+<div class="ft-in">
+<div><a class="logo" href="#top">ai<i>.</i>kullanım</a><p>Ücretsiz AI kitleri ve Claude skill rehberleri. Videoyu izle, kiti aç, komutu yapıştır, hemen yap.</p></div>
+<div><div class="fh">Keşfet</div><ul><li><a href="#kitler">Ücretsiz kitler</a></li><li><a href="#nasil">Nasıl çalışır?</a></li><li><a href="rehber/">Rehber</a></li><li><a href="rehber/sik-sorulan-sorular/">Sık sorulan sorular</a></li></ul></div>
+<div><div class="fh">Rehber</div><ul><li><a href="rehber/skill-nedir/">Claude Skill nedir?</a></li><li><a href="rehber/skill-nasil-kurulur/">Skill nasıl kurulur?</a></li><li><a href="rehber/skill-tanitimlari/">Skill tanıtımları</a></li></ul></div>
+<div><div class="fh">Hesaplarımız</div><ul><li><a href="https://www.youtube.com/@ai.kullanim" rel="me noopener" target="_blank">YouTube · ai.kullanim</a></li><li><a href="https://www.tiktok.com/@ai.kullanim" rel="me noopener" target="_blank">TikTok · ai.kullanim</a></li><li><a href="https://www.instagram.com/ai.kullanim" rel="me noopener" target="_blank">Instagram · ai.kullanim</a></li></ul></div>
+</div>
+<div class="ft-bt"><span>© 2026 ai.kullanım · Kitler ücretsizdir.</span><span>Sorular için Instagram <a href="https://www.instagram.com/gelisim.si" rel="noopener" target="_blank">@gelisim.si</a> (DM'ler kısıtlı)</span></div>
+</footer>
 
 <div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mt">
 <div class="mh"><h3 id="mt"></h3><button class="x" id="mx" aria-label="Kapat">✕</button></div>
@@ -238,6 +261,7 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;justify-c
 <div class="ma"><a class="btn o" id="mo" href="#" target="_blank" rel="noopener">PDF'i aç ↗</a><a class="btn g" id="md2" href="#" download>İndir</a></div>
 </div>
 
+<script>(function(){var n=document.querySelector('nav'),b=n&&n.querySelector('.mb');if(!b)return;function c(){n.classList.remove('open');b.setAttribute('aria-expanded','false')}b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});n.addEventListener('click',function(e){if(e.target.closest('.lk'))c()});document.addEventListener('keydown',function(e){if(e.key==='Escape')c()})})();</script>
 <script>
 function gc(p,t){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
