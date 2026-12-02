@@ -23,6 +23,18 @@ $hasAdmin = (bool)$p->query('SELECT COUNT(*) FROM admin')->fetchColumn();
 $logged = !empty($_SESSION['ok']);
 $msg = ''; $err = '';
 
+/* Şifresiz cihaz hariç tutma bağlantısı (telefon vb.): yalnızca bu cihazı analizden çıkarır. */
+function ex_token(): string { return substr(hash_hmac('sha256', 'excl-device', (string)cfg('secret')), 0, 24); }
+if (isset($_GET['disla'])) {
+    if (hash_equals(ex_token(), (string)$_GET['disla'])) {
+        ex_cookie(true);
+        adm_head('Cihaz hariç tutuldu');
+        echo '<div class="card" style="max-width:460px;margin:60px auto"><h1>Bu cihaz hariç tutuldu</h1><p class="mu" style="margin-top:8px">Bu tarayıcıdan yaptığın ziyaretler artık analize ve GoatCounter istatistiklerine dahil edilmeyecek. Tarayıcı verilerini silersen bu bağlantıyı tekrar aç.</p></div>';
+        adm_foot(); exit;
+    }
+    http_response_code(404); exit;
+}
+
 function adm_css(): string {
     return '<style>:root{--bg:#050507;--card:#0E0F14;--line:rgba(255,255,255,.1);--tx:#F4F5F8;--mu:#9095A3;--or:#FF6B35;--or2:#FFB38F;--gr:#3DDC97;--rd:#FF4D6D;--bl:#5EB1FF}
 *{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px 16px 60px;max-width:1100px;margin:0 auto}
@@ -363,7 +375,7 @@ if ($s === 'ayarlar') {
     echo '<div class="card"><h2 style="margin-top:0">Dijital ürünler sayfası</h2><form method="post"><input type="hidden" name="csrf" value="' . e($_SESSION['csrf']) . '"><input type="hidden" name="do" value="set_urun">'
        . '<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" name="urunler" value="1" style="width:auto;margin-top:5px"' . (setting('urunler_acik', '0') === '1' ? ' checked' : '') . '><span>Ziyaretçilere açık olsun. Kapalıyken sayfa 404 verir, menü ve ana sayfadaki bağlantılar gizlenir. (Şu an: ' . (setting('urunler_acik', '0') === '1' ? 'AÇIK' : 'KAPALI') . ')</span></label><button class="pr">Kaydet</button></form></div>';
     $ex = is_excluded();
-    echo '<div class="card"><h2 style="margin-top:0">Kendi girişlerim</h2><p class="mu">Bu cihaz şu an analizde: <b>' . ($ex ? 'HARİÇ' : 'DAHİL') . '</b>. Yönetici girişi yapınca bu tarayıcı otomatik hariç tutulur (sitedeki GoatCounter istatistiklerinden de). Başka cihaz/tarayıcıdan ziyaret edersen orada da giriş yap ya da aşağıdaki düğmeyi kullan.</p><form method="post"><input type="hidden" name="csrf" value="' . e($_SESSION['csrf']) . '"><input type="hidden" name="do" value="' . ($ex ? 'ex_off' : 'ex_on') . '"><button class="pr">' . ($ex ? 'Bu cihazı tekrar say' : 'Bu cihazı hariç tut') . '</button></form></div>';
+    echo '<div class="card"><h2 style="margin-top:0">Kendi girişlerim</h2><p class="mu">Bu cihaz şu an analizde: <b>' . ($ex ? 'HARİÇ' : 'DAHİL') . '</b>. Yönetici girişi yapınca bu tarayıcı otomatik hariç tutulur (sitedeki GoatCounter istatistiklerinden de). Telefon gibi başka bir cihazı hariç tutmak için aşağıdaki bağlantıyı o cihazın tarayıcısında bir kez aç (şifre gerekmez, gizli tut):</p><p style="word-break:break-all"><a href="' . e(base_url() . '/yonetim/?disla=' . ex_token()) . '">' . e(base_url() . '/yonetim/?disla=' . ex_token()) . '</a></p><p class="mu">Bu cihaz için:</p><form method="post"><input type="hidden" name="csrf" value="' . e($_SESSION['csrf']) . '"><input type="hidden" name="do" value="' . ($ex ? 'ex_off' : 'ex_on') . '"><button class="pr">' . ($ex ? 'Bu cihazı tekrar say' : 'Bu cihazı hariç tut') . '</button></form></div>';
     echo '<div class="card"><h2 style="margin-top:0">Şifre değiştir</h2><form method="post"><input type="hidden" name="csrf" value="' . e($_SESSION['csrf']) . '"><input type="hidden" name="do" value="pw">'
        . field('cur', 'Mevcut şifre', 'password', 'required autocomplete="current-password"') . field('new', 'Yeni şifre (en az 12 karakter)', 'password', 'required minlength="12" autocomplete="new-password"') . field('new2', 'Yeni şifre (tekrar)', 'password', 'required autocomplete="new-password"') . '<button class="pr">Şifreyi değiştir</button></form></div>';
     adm_foot(); exit;
