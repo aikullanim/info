@@ -234,10 +234,15 @@ if ($s === 'panel') {
        . '<div class="card"><small>Yayındaki cevap</small><b>' . (int)$one("SELECT COUNT(*) FROM answers WHERE status='published'") . '</b></div>'
        . '<div class="card"><small>Toplam beğeni</small><b>' . (int)$one('SELECT COUNT(*) FROM likes') . '</b></div>'
        . '<div class="card"><small>Onay bekleyen</small><b>' . $pend . '</b></div>'
-       . '<div class="card"><small>Ziyaretçi (30 gün)</small><b>' . $uniq . '</b></div>'
+       . '<div class="card"><small>Farklı cihaz (bugün)</small><b>' . (int)$one("SELECT COUNT(DISTINCT vhash) FROM events WHERE type='view' AND day=?", [date('Y-m-d')]) . '</b></div>'
+       . '<div class="card"><small>Farklı cihaz (7 gün)</small><b>' . (int)$one("SELECT COUNT(DISTINCT vhash) FROM events WHERE type='view' AND day>=?", [date('Y-m-d', strtotime('-6 days'))]) . '</b></div>'
+       . '<div class="card"><small>Farklı cihaz (30 gün)</small><b>' . $uniq . '</b></div>'
        . '<div class="card"><small>Sayfa görüntüleme (30 gün)</small><b>' . array_sum($sv) . '</b></div></div>';
-    echo '<div class="grid2"><div class="card"><h2 style="margin-top:0">Günlük görüntüleme (30 gün)</h2>' . bars($sv, $days) . '</div>'
-       . '<div class="card"><h2 style="margin-top:0">Günlük etkileşim: soru + cevap + beğeni</h2>' . bars($sa, $days) . '</div></div>';
+    $ud = array_column($all("SELECT day, COUNT(DISTINCT vhash) c FROM events WHERE type='view' AND day>=? GROUP BY day", [$since]), 'c', 'day');
+    $su = array_map(fn($d) => (int)($ud[$d] ?? 0), $days);
+    echo '<div class="grid2"><div class="card"><h2 style="margin-top:0">Günlük farklı cihaz (30 gün)</h2>' . bars($su, $days) . '<p class="mu" style="margin:8px 0 0">Aynı cihaz bir günde bir kez sayılır. Çerez kabul edenler çerez kimliğiyle, diğerleri IP+tarayıcı özetiyle ayırt edilir; bu yüzden değerler yaklaşıktır.</p></div>'
+       . '<div class="card"><h2 style="margin-top:0">Günlük sayfa görüntüleme (30 gün)</h2>' . bars($sv, $days) . '</div></div>';
+    echo '<div class="grid2"><div class="card"><h2 style="margin-top:0">Günlük etkileşim: soru + cevap + beğeni</h2>' . bars($sa, $days) . '</div></div>';
     $hrs = array_column($all("SELECT hour, COUNT(*) c FROM events WHERE type='view' AND day>=? GROUP BY hour", [$since]), 'c', 'hour');
     $hv = []; $hl = []; for ($h = 0; $h < 24; $h++) { $hv[] = (int)($hrs[$h] ?? 0); $hl[] = sprintf('%02d:00', $h); }
     echo '<div class="grid2"><div class="card"><h2 style="margin-top:0">Saat dağılımı (İstanbul saati)</h2>' . bars($hv, $hl) . '</div>';

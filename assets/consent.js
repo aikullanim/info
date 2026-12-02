@@ -20,19 +20,18 @@
   function open() {
     if (box) return;
     box = d.createElement('div'); box.className = 'ck'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Çerez tercihi');
-    box.innerHTML = '<p>Siteyi geliştirmek için, izin verirsen, ziyaretlerini anonim bir kimlikle (çerez) sayarız: kaç kişi geldi, hangi sayfalar okundu. Reddedersen site aynen çalışır. <a href="/gizlilik/#cerezler">Ayrıntılar</a></p><div class="r"><button class="y" type="button" data-a="1">Kabul et</button><button type="button" data-a="0">Reddet</button></div>';
+    box.innerHTML = '<p>Siteyi geliştirmek için, izin verirsen, sayfa görüntülemelerini her durumda çerezsiz ve anonim sayarız. İzin verirsen anonim bir kimlik çerezi ile tekrar gelenleri daha doğru ayırt ederiz. Reddedersen site aynen çalışır. <a href="/gizlilik/#cerezler">Ayrıntılar</a></p><div class="r"><button class="y" type="button" data-a="1">Kabul et</button><button type="button" data-a="0">Reddet</button></div>';
     box.addEventListener('click', function (e) {
       var a = e.target && e.target.getAttribute && e.target.getAttribute('data-a');
       if (a === null || a === undefined) return;
-      if (a === '1') { sc(C, '1', 180); sc(V, rid(), 180); hit(); } else { sc(C, '0', 180); d.cookie = V + '=; max-age=0; path=/'; }
+      if (a === '1') { sc(C, '1', 180); sc(V, rid(), 180); } else { sc(C, '0', 180); d.cookie = V + '=; max-age=0; path=/'; }
       close();
     });
     d.body.appendChild(box);
   }
   function hit() {
     if (d.querySelector('meta[name="aik-srv"]') || gc('aik_ex') === '1') return; /* PHP sayfaları sunucuda sayılır */
-    if (gc(C) !== '1' || !gc(V)) return;
-    try {
+        try {
       var b = new URLSearchParams({ p: location.pathname, r: d.referrer || '' });
       fetch('/topluluk/hit.php', { method: 'POST', headers: { 'X-Requested-With': 'aik' }, body: b, keepalive: true });
     } catch (e) {}
@@ -43,5 +42,6 @@
   });
   var c = gc(C);
   if (c === null) open();
-  else if (c === '1') { if (!gc(V)) sc(V, rid(), 180); hit(); }
+  else if (c === '1' && !gc(V)) sc(V, rid(), 180);
+  hit();
 })();
