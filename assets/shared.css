@@ -75,5 +75,6 @@ details.q .a{padding:0 20px 18px}details.q .a p{margin-bottom:10px}
 .ft li a:hover{color:#fff}
 .ft-bt{max-width:1120px;margin:0 auto;padding:18px 20px 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#6B7080}
 .ft-bt a{color:var(--or2)}
+.ft-lg{display:flex;gap:6px 18px;flex-wrap:wrap}.ft-loc{display:flex;align-items:center;gap:7px;margin-top:12px;color:var(--or2)!important;font-size:13.5px!important}.ft-loc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:860px){.ft-in{grid-template-columns:1fr 1fr}.ft-in>div:first-child{grid-column:1/-1}.ft-bt{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rc{transition:none}}

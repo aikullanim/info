@@ -1,0 +1,4 @@
+{
+  "_not": "Ürün eklemek için 'urunler' listesine kayıt ekle. Alanlar: ad, aciklama, kategori, fiyat (ekranda görünen metin, örn. '₺199'), fiyat_tl (sayı, isteğe bağlı), link (ödeme/satış sayfası, https), gorsel (örn. /img/urun1.jpg, isteğe bağlı). Ücretli dosyaları bu depoya KOYMA; satış linki bir ödeme platformuna gitmeli.",
+  "urunler": []
+}

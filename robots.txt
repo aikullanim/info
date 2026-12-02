@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://aikullanim.com/sitemap.xml
+Sitemap: https://aikullanim.com/sitemap-topluluk.php

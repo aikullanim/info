@@ -1,0 +1,3 @@
+_private/config.php
+*.sqlite
+*.log

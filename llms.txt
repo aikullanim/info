@@ -1,0 +1,23 @@
+# ai.kullanım
+
+> İstanbul, Türkiye'den ücretsiz AI kitleri, Claude skill rehberleri ve soru-cevap topluluğu. Site dili Türkçedir.
+
+ai.kullanım; Claude skill kurulumu, AI animasyon, ses efekti ve telifsiz medya için kısa PDF kitler yayınlar. Her kit: araç, link ve kopyalanıp yapıştırılacak komut içerir. Kitler ücretsizdir.
+
+## Ana sayfalar
+- [Ana sayfa](https://aikullanim.com/): Tüm ücretsiz kitler ve kanallar
+- [Rehber](https://aikullanim.com/rehber/): Skill rehberleri ve tanıtımlar
+- [Topluluk](https://aikullanim.com/topluluk/): AI ve Claude skill soru-cevap alanı
+
+## Rehberler
+- [Claude Skill nedir?](https://aikullanim.com/rehber/skill-nedir/): Skill kavramının kısa açıklaması
+- [Claude Skill nasıl kurulur?](https://aikullanim.com/rehber/skill-nasil-kurulur/): Kurulum yolları ve sorun giderme
+- [Skill ve kit tanıtımları](https://aikullanim.com/rehber/skill-tanitimlari/): İhtiyaca göre gruplanmış kitler
+- [Sık sorulan sorular](https://aikullanim.com/rehber/sik-sorulan-sorular/): Ücret, güvenlik, kurulum ve iletişim
+
+## Politikalar
+- [Gizlilik ve KVKK](https://aikullanim.com/gizlilik/)
+- [Kullanım Şartları](https://aikullanim.com/kullanim-sartlari/)
+
+## Hesaplar
+- YouTube, TikTok, Instagram: @ai.kullanim
