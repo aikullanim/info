@@ -215,6 +215,24 @@ h2 em{font-style:normal;color:#6B7080;display:block}
 }
 @media (prefers-reduced-motion:reduce){.yt-pop{animation:none}}
 </style>
+<style>
+.rhb{position:fixed;top:84px;left:50%;z-index:90;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;border-radius:999px;border:1px solid rgba(255,107,53,.55);background:rgba(14,15,20,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 0 4px rgba(255,107,53,.12);transform:translate(-50%,-140%);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.25,1.15),opacity .5s;max-width:calc(100vw - 24px)}
+.rhb[hidden]{display:none}
+.rhb.in{transform:translate(-50%,0);opacity:1}
+.rhb.out{transform:translate(-50%,-140%);opacity:0;transition:transform .5s ease-in,opacity .4s}
+.rhr{position:absolute;width:0;height:0}
+.rhn{position:relative;width:34px;height:34px;flex:none;display:grid;place-items:center;font:800 15px 'Space Grotesk',sans-serif;color:#fff}
+.rhb .cd{position:absolute;inset:0;width:34px;height:34px}
+.rht{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap}.rht b{font:700 14.5px 'Space Grotesk',sans-serif}.rht small{color:var(--mu);font-size:12px}
+.rha{flex:none;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;color:#1a0b00;background:linear-gradient(135deg,#FF6B35,#FF9F1C);display:grid;place-items:center;box-shadow:0 8px 22px -6px rgba(255,107,53,.8)}
+.rha svg{width:22px;height:22px;animation:rhd 1.1s ease-in-out infinite}
+@keyframes rhd{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.rhb .ring{position:absolute;inset:0;width:34px;height:34px;transform:rotate(-90deg)}
+.rhb .ring circle{fill:none;stroke-width:3}.rhb .ring .bg{stroke:rgba(255,255,255,.14)}.rhb .ring .fg{stroke:#FF6B35;stroke-linecap:round;stroke-dasharray:94.25;stroke-dashoffset:0;transition:stroke-dashoffset 5s linear}
+.rhb.run .ring .fg{stroke-dashoffset:94.25}
+@media (max-width:520px){.rhb{top:76px;gap:9px;padding:8px 10px 8px 12px}.rht small{display:none}}
+@media (prefers-reduced-motion:reduce){.rhb,.rhb.out{transition:opacity .3s;transform:translate(-50%,0)}.rha svg{animation:none}.rhb .ring .fg{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -269,7 +287,7 @@ h2 em{font-style:normal;color:#6B7080;display:block}
 </section>
 
 <section id="kitler" class="wrap">
-<div class="hd rv"><h2>Ücretsiz kaynaklar.<em>Videoların yanında.</em></h2>
+<div class="hd rv"><h2>Ücretsiz rehberler.<em>Videoların yanında.</em></h2>
 <p class="rtxt" style="margin-top:14px">Videolarda anlattığımız araçlar için hazırladığımız kısa PDF rehberler. Araç, link ve kopyalayıp yapıştıracağın komut.</p>
 <div class="tabs" role="tablist"><button class="on" data-f="all">Hepsi</button><button data-f="anim">Animasyon</button></div>
 <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Yorumdaki kelimeyi ara: skill, openverse…" aria-label="Kit ara" autocomplete="off" enterkeyhint="search"></label><p class="nores" id="nores" hidden>Bu kelimeyle rehber bulunamadı. <a href="https://www.instagram.com/ai.kullanim">Instagram’dan yaz</a>, hazırlayalım.</p></div>
@@ -331,6 +349,11 @@ h2 em{font-style:normal;color:#6B7080;display:block}
 <div class="dm rv"><span class="dmi">⚠️</span><span>DM'ler kısıtlı · Sorular için <a href="https://www.instagram.com/gelisim.si">@gelisim.si</a></span></div>
 </section>
 </main>
+<div class="rhb" id="rhb" hidden role="region" aria-label="Ücretsiz rehberler">
+<span class="rhn" aria-hidden="true"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="bg"/><circle cx="18" cy="18" r="15" class="fg"/></svg><i id="rhn" style="font-style:normal;position:relative">5</i></span>
+<span class="rht"><b>Ücretsiz rehberler</b><small>Videoların yanında, aşağıda</small></span>
+<button type="button" class="rha" id="rha" aria-label="Rehberlere in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+</div>
 <div class="yt-pop" id="ytpop" role="dialog" aria-label="Bildirim seçenekleri" hidden>
 <div class="pop-h"><b>Bildirim al</b><button type="button" class="pop-x" id="popx" aria-label="Kapat">×</button></div>
 <a class="po" href="https://www.youtube.com/@ai.kullanim?sub_confirmation=1" target="_blank" rel="noopener"><span class="pi y"><svg viewBox="0 0 24 24"><path d="M10 15V9l5.2 3z"/><rect x="2.5" y="5" width="19" height="14" rx="4"/></svg></span><span><b>YouTube bildirimi</b><small>Kanala abone ol, zil simgesine dokunup "Tümü"nü seç.</small></span></a>
@@ -412,6 +435,20 @@ cv.appendChild(b)});
 setInterval(function(){all.forEach(function(o){if(!o.v){o.s=o.s==='up'?'dn':'up';o.paint()}})},1400);
 })();
 </script>
+<script>(function(){
+var K='aik_rb',b=document.getElementById('rhb');if(!b)return;
+try{if(localStorage.getItem(K))return}catch(e){}
+if(location.hash)return;
+try{localStorage.setItem(K,'1')}catch(e){}
+var n=document.getElementById('rhn'),t=5,iv,done=false;
+function end(){if(done)return;done=true;clearInterval(iv);b.classList.remove('in');b.classList.add('out');setTimeout(function(){b.hidden=true},700)}
+setTimeout(function(){
+ b.hidden=false;void b.offsetWidth;b.classList.add('in');
+ requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('run')})});
+ iv=setInterval(function(){t--;n.textContent=t>0?t:'';if(t<=0)end()},1000);
+},700);
+document.getElementById('rha').addEventListener('click',function(){end();var k=document.getElementById('kitler');if(k)k.scrollIntoView({behavior:'smooth',block:'start'})});
+})();</script>
 <script data-goatcounter="https://aikullanim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>(function(){
 var bell=document.getElementById('bellbtn'),pop=document.getElementById('ytpop'),mo=document.getElementById('mailopt'),mf=document.getElementById('mailform');
