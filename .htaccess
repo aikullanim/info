@@ -1,3 +1,4 @@
+DirectoryIndex index.php index.html
 # aikullanim.com
 Options -Indexes
 DirectoryIndex index.html
