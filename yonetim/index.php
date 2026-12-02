@@ -184,7 +184,7 @@ if ($s === 'export_abone') {
 if ($s === 'aboneler') {
     adm_head('Aboneler', 'aboneler'); flashes();
     $rows = $p->query('SELECT * FROM subscribers ORDER BY id DESC LIMIT 1000')->fetchAll();
-    echo '<div class="card"><h2 style="margin-top:0">E-posta bildirim listesi (' . count($rows) . ')</h2><p class="mu">Yeni video yayınlandığında haber vermek için e-posta bırakanlar. Her biri onay kutusunu işaretlemiştir. Listeyi yalnızca bu amaçla kullan, e-posta başına "abonelikten çık" imkanı sun.</p><div class="act" style="margin-bottom:12px"><a class="btn" href="?s=export_abone">CSV indir</a></div>';
+    echo '<div class="card"><h2 style="margin-top:0">E-posta bildirim listesi (' . count($rows) . ')</h2><p class="mu">Yeni video, anket veya bilgilendirme e-postası için adres bırakanlar. Her biri onay kutusunu işaretlemiştir. Listeyi yalnızca bu amaçlarla kullan, e-posta başına "abonelikten çık" imkanı sun.</p><div class="act" style="margin-bottom:12px"><a class="btn" href="?s=export_abone">CSV indir</a></div>';
     if (!$rows) echo '<p class="mu">Henüz kimse kaydolmadı.</p>';
     else {
         echo '<table><tr><th>E-posta</th><th>Tarih</th><th></th></tr>';

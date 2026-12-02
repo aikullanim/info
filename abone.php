@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/_inc/bootstrap.php';
-/* E-posta bildirimi kaydı: yeni video yayınlandığında haber vermek için. */
+/* E-posta bildirimi kaydı: yeni video, anket veya bilgilendirme için. */
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 function out(int $code, array $d): never { http_response_code($code); echo json_encode($d, JSON_UNESCAPED_UNICODE); exit; }
@@ -19,4 +19,4 @@ if (!rl_allow('sub:' . ip_hash(), 5, 3600)) out(429, ['ok' => false, 'msg' => '�
 try {
     db()->prepare('INSERT INTO subscribers (email, source, consent_at, ip_hash) VALUES (?,?,?,?)')->execute([$email, 'anasayfa', now(), ip_hash()]);
 } catch (Throwable $e) { /* zaten kayıtlıysa da aynı cevabı ver (e-posta sızdırma) */ }
-out(200, ['ok' => true, 'msg' => 'Tamam! Yeni video yayınlandığında e-postayla haber vereceğiz.']);
+out(200, ['ok' => true, 'msg' => 'Tamam! Yeni video, anket ya da önemli bir bilgi olduğunda e-postayla haber vereceğiz.']);
