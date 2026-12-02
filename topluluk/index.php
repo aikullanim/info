@@ -109,7 +109,7 @@ html_head([
 <input type="text" name="name" maxlength="60" placeholder="Takma ad da olur" value="<?= e($old['name']) ?>" autocomplete="nickname"></label>
 </div>
 <label class="chk"><input type="checkbox" name="show" value="1"<?= $old['show'] ? ' checked' : '' ?>><span>Adım herkese açık görünsün. İşaretlemezsen sorun <b>Anonim</b> olarak yayınlanır. Adını yalnızca site yöneticisi görebilir.</span></label>
-<p class="fine">Göndererek <a href="/gizlilik/">Gizlilik ve KVKK Aydınlatma Metni</a> ile <a href="/kullanim-sartlari/">Kullanım Şartları</a>'nı okuduğunu kabul edersin. Kişisel bilgi, telefon veya e-posta yazma.</p>
+<p class="fine">Göndererek <a href="/gizlilik/">Gizlilik ve KVKK Aydınlatma Metni</a> ile <a href="/kullanim-sartlari/">Kullanım Şartları</a>'nı okuduğunu kabul edersin.</p>
 <button class="btn o" type="submit">Soruyu gönder</button>
 </form>
 </details>
