@@ -2,6 +2,14 @@
 declare(strict_types=1);
 require __DIR__ . '/../_inc/bootstrap.php';
 
+if (setting('urunler_acik', '0') !== '1') {
+    http_response_code(404);
+    header('Content-Type: text/html; charset=utf-8');
+    header('X-Robots-Tag: noindex, nofollow');
+    echo '<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Sayfa bulunamadı</title><p style="font-family:sans-serif;padding:40px">Bu sayfa şu an yayında değil. <a href="/">Ana sayfaya dön</a></p>';
+    exit;
+}
+
 $data = json_decode((string)@file_get_contents(ROOT . '/data/urunler.json'), true);
 $products = [];
 foreach ((array)($data['urunler'] ?? []) as $x) {

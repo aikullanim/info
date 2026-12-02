@@ -95,7 +95,20 @@ function client_ip(): string {
     return $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 }
 function ip_hash(): string { return substr(hash_hmac('sha256', client_ip(), (string)cfg('secret')), 0, 24); }
-function vhash(): string { return substr(hash_hmac('sha256', client_ip() . '|' . ($_SERVER['HTTP_USER_AGENT'] ?? ''), (string)cfg('secret')), 0, 32); }
+function vhash_ip(): string { return substr(hash_hmac('sha256', client_ip() . '|' . ($_SERVER['HTTP_USER_AGENT'] ?? ''), (string)cfg('secret')), 0, 32); }
+/* Ziyaretçi çerezi yalnızca açık rıza (aik_c=1) varsa kullanılır. */
+function visitor_cookie(): ?string {
+    if (($_COOKIE['aik_c'] ?? '') === '1' && preg_match('/^[a-f0-9]{24}$/', (string)($_COOKIE['aik_v'] ?? ''))) return (string)$_COOKIE['aik_v'];
+    return null;
+}
+function vhash(): string {
+    $c = visitor_cookie();
+    return $c !== null ? substr(hash_hmac('sha256', 'c|' . $c, (string)cfg('secret')), 0, 32) : vhash_ip();
+}
+function is_excluded(): bool { return ($_COOKIE['aik_ex'] ?? '') === '1'; }
+function write_flags(): void {
+    @file_put_contents(ROOT . '/data/flags.json', json_encode(['urunler' => setting('urunler_acik', '0') === '1']), LOCK_EX);
+}
 
 function is_bot(): bool {
     return (bool)preg_match('/bot|crawl|spider|slurp|preview|fetch|monitor|curl|wget|python|headless/i', $_SERVER['HTTP_USER_AGENT'] ?? '');
@@ -114,11 +127,11 @@ function ref_host(): string {
     if ($h === '' || $h === $own) return '';
     return substr($h, 0, 80);
 }
-function track(string $type, string $path = ''): void {
-    if (is_bot()) return;
+function track(string $type, string $path = '', ?string $ref = null): void {
+    if (is_bot() || is_excluded()) return;
     try {
         db()->prepare('INSERT INTO events (ts, day, hour, type, path, vhash, device, ref) VALUES (?,?,?,?,?,?,?,?)')
-            ->execute([now(), date('Y-m-d'), (int)date('G'), $type, substr($path, 0, 120), vhash(), device_type(), $type === 'view' ? ref_host() : '']);
+            ->execute([now(), date('Y-m-d'), (int)date('G'), $type, substr($path, 0, 120), vhash(), device_type(), $type === 'view' ? ($ref ?? ref_host()) : '']);
     } catch (Throwable $e) {}
 }
 
@@ -136,12 +149,12 @@ function rl_allow(string $key, int $max, int $window): bool {
 /* ---------- form token (stateless CSRF + time trap) ---------- */
 function form_token(): string {
     $t = (string)time();
-    return $t . '.' . substr(hash_hmac('sha256', $t . '|' . vhash(), (string)cfg('secret')), 0, 32);
+    return $t . '.' . substr(hash_hmac('sha256', $t . '|' . vhash_ip(), (string)cfg('secret')), 0, 32);
 }
 function form_token_ok(string $tok, int $minAge = 3, int $maxAge = 7200): bool {
     $p = explode('.', $tok, 2);
     if (count($p) !== 2 || !ctype_digit($p[0])) return false;
-    $exp = substr(hash_hmac('sha256', $p[0] . '|' . vhash(), (string)cfg('secret')), 0, 32);
+    $exp = substr(hash_hmac('sha256', $p[0] . '|' . vhash_ip(), (string)cfg('secret')), 0, 32);
     if (!hash_equals($exp, $p[1])) return false;
     $age = time() - (int)$p[0];
     return $age >= $minAge && $age <= $maxAge;
@@ -192,7 +205,7 @@ function html_head(array $o): void {
     $title = $o['title']; $desc = $o['desc']; $canon = $o['canonical'] ?? ''; $robots = $o['robots'] ?? 'index,follow,max-image-preview:large,max-snippet:-1';
     header('Content-Type: text/html; charset=utf-8');
     if (!empty($o['noindex_header'])) header('X-Robots-Tag: noindex, nofollow');
-    echo "<!DOCTYPE html>\n<html lang=\"tr\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n";
+    echo "<!DOCTYPE html>\n<html lang=\"tr\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"aik-srv\" content=\"1\">\n";
     echo '<title>' . e($title) . "</title>\n<meta name=\"description\" content=\"" . e($desc) . "\">\n";
     if ($canon) echo '<link rel="canonical" href="' . e($canon) . "\">\n";
     echo '<meta name="robots" content="' . e($robots) . "\">\n";

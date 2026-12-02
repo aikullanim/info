@@ -8,6 +8,9 @@ header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-in
 header('Referrer-Policy: no-referrer');
 
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+function ex_cookie(bool $on): void {
+    setcookie('aik_ex', $on ? '1' : '', ['expires' => $on ? time() + 365 * 86400 : time() - 3600, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off', 'httponly' => true, 'samesite' => 'Lax']);
+}
 session_name('aik_admin');
 session_set_cookie_params(['lifetime' => 0, 'path' => '/yonetim/', 'secure' => $https, 'httponly' => true, 'samesite' => 'Strict']);
 session_start();
@@ -66,7 +69,7 @@ if (!$hasAdmin) {
         elseif ($pw !== $pw2) $err = 'Şifreler eşleşmiyor.';
         else {
             $p->prepare('INSERT INTO admin (id, pass_hash, updated_at) VALUES (1, ?, ?)')->execute([password_hash($pw, PASSWORD_DEFAULT), now()]);
-            session_regenerate_id(true); $_SESSION['ok'] = 1; $_SESSION['csrf'] = bin2hex(random_bytes(16));
+            session_regenerate_id(true); $_SESSION['ok'] = 1; $_SESSION['csrf'] = bin2hex(random_bytes(16)); ex_cookie(true);
             back('?s=panel');
         }
     }
@@ -84,7 +87,7 @@ if (!$logged) {
         else {
             $h = (string)$p->query('SELECT pass_hash FROM admin WHERE id=1')->fetchColumn();
             if ($h !== '' && password_verify((string)($_POST['pw'] ?? ''), $h)) {
-                session_regenerate_id(true); $_SESSION['ok'] = 1; $_SESSION['csrf'] = bin2hex(random_bytes(16));
+                session_regenerate_id(true); $_SESSION['ok'] = 1; $_SESSION['csrf'] = bin2hex(random_bytes(16)); ex_cookie(true);
                 back('?s=panel');
             }
             usleep(400000); $err = 'Şifre hatalı.';
@@ -149,6 +152,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         case 'set_save':
             set_setting('moderation', !empty($_POST['moderation']) ? '1' : '0');
             $_SESSION['flash'] = 'Ayarlar kaydedildi.'; back('?s=ayarlar');
+        case 'set_urun':
+            set_setting('urunler_acik', !empty($_POST['urunler']) ? '1' : '0'); write_flags();
+            $_SESSION['flash'] = 'Dijital ürünler ayarı kaydedildi.'; back('?s=ayarlar');
+        case 'ex_on':  ex_cookie(true);  $_SESSION['flash'] = 'Bu cihaz analizden hariç tutuluyor.'; back('?s=ayarlar');
+        case 'ex_off': ex_cookie(false); $_SESSION['flash'] = 'Bu cihaz artık analize dahil.'; back('?s=ayarlar');
         case 'pw':
             $h = (string)$p->query('SELECT pass_hash FROM admin WHERE id=1')->fetchColumn();
             $n = (string)($_POST['new'] ?? '');
@@ -324,6 +332,10 @@ if ($s === 'ayarlar') {
     adm_head('Ayarlar', 'ayarlar'); flashes();
     echo '<div class="card"><h2 style="margin-top:0">Moderasyon</h2><form method="post"><input type="hidden" name="csrf" value="' . e($_SESSION['csrf']) . '"><input type="hidden" name="do" value="set_save">'
        . '<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" name="moderation" value="1" style="width:auto;margin-top:5px"' . (setting('moderation', '1') === '1' ? ' checked' : '') . '><span>Yeni soru ve cevaplar yayınlanmadan önce benim onayımı beklesin. (Önerilen. Kapatırsan spam hemen yayınlanabilir.)</span></label><button class="pr">Kaydet</button></form></div>';
+    echo '<div class="card"><h2 style="margin-top:0">Dijital ürünler sayfası</h2><form method="post"><input type="hidden" name="csrf" value="' . e($_SESSION['csrf']) . '"><input type="hidden" name="do" value="set_urun">'
+       . '<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" name="urunler" value="1" style="width:auto;margin-top:5px"' . (setting('urunler_acik', '0') === '1' ? ' checked' : '') . '><span>Ziyaretçilere açık olsun. Kapalıyken sayfa 404 verir, menü ve ana sayfadaki bağlantılar gizlenir. (Şu an: ' . (setting('urunler_acik', '0') === '1' ? 'AÇIK' : 'KAPALI') . ')</span></label><button class="pr">Kaydet</button></form></div>';
+    $ex = is_excluded();
+    echo '<div class="card"><h2 style="margin-top:0">Kendi girişlerim</h2><p class="mu">Bu cihaz şu an analizde: <b>' . ($ex ? 'HARİÇ' : 'DAHİL') . '</b>. Yönetici girişi yapınca bu tarayıcı otomatik hariç tutulur (sitedeki GoatCounter istatistiklerinden de). Başka cihaz/tarayıcıdan ziyaret edersen orada da giriş yap ya da aşağıdaki düğmeyi kullan.</p><form method="post"><input type="hidden" name="csrf" value="' . e($_SESSION['csrf']) . '"><input type="hidden" name="do" value="' . ($ex ? 'ex_off' : 'ex_on') . '"><button class="pr">' . ($ex ? 'Bu cihazı tekrar say' : 'Bu cihazı hariç tut') . '</button></form></div>';
     echo '<div class="card"><h2 style="margin-top:0">Şifre değiştir</h2><form method="post"><input type="hidden" name="csrf" value="' . e($_SESSION['csrf']) . '"><input type="hidden" name="do" value="pw">'
        . field('cur', 'Mevcut şifre', 'password', 'required autocomplete="current-password"') . field('new', 'Yeni şifre (en az 12 karakter)', 'password', 'required minlength="12" autocomplete="new-password"') . field('new2', 'Yeni şifre (tekrar)', 'password', 'required autocomplete="new-password"') . '<button class="pr">Şifreyi değiştir</button></form></div>';
     adm_foot(); exit;

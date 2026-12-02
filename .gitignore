@@ -1,3 +1,4 @@
 _private/config.php
 *.sqlite
 *.log
+data/flags.json
