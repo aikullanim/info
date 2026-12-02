@@ -37,7 +37,7 @@ function db(): PDO {
 
 function migrate(PDO $p): void {
     try {
-        if ($p->query("SELECT v FROM settings WHERE k='schema'")->fetchColumn() === '1') return;
+        if ($p->query("SELECT v FROM settings WHERE k='schema'")->fetchColumn() === '2') return;
     } catch (Throwable $e) { /* first run */ }
     $ai = is_sqlite() ? 'INTEGER PRIMARY KEY AUTOINCREMENT' : 'INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY';
     $tail = is_sqlite() ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci';
@@ -58,6 +58,9 @@ function migrate(PDO $p): void {
         id $ai, ts DATETIME NOT NULL, day VARCHAR(10) NOT NULL, hour TINYINT NOT NULL, type VARCHAR(12) NOT NULL,
         path VARCHAR(120), vhash VARCHAR(32), device VARCHAR(10), ref VARCHAR(80))$tail");
     $p->exec("CREATE TABLE IF NOT EXISTS admin (id INT NOT NULL PRIMARY KEY, pass_hash VARCHAR(255) NOT NULL, updated_at DATETIME NOT NULL)$tail");
+    $p->exec("CREATE TABLE IF NOT EXISTS subscribers (
+        id $ai, email VARCHAR(190) NOT NULL, source VARCHAR(20), consent_at DATETIME NOT NULL, ip_hash VARCHAR(24),
+        UNIQUE (email))$tail");
     $p->exec("CREATE TABLE IF NOT EXISTS rl (id $ai, k VARCHAR(80) NOT NULL, ts INT NOT NULL)$tail");
     foreach ([
         'CREATE INDEX idx_q_status ON questions (status, created_at)',
@@ -67,7 +70,7 @@ function migrate(PDO $p): void {
         'CREATE INDEX idx_rl ON rl (k, ts)',
     ] as $sql) { try { $p->exec($sql); } catch (Throwable $e) {} }
     try { $p->exec("INSERT INTO settings (k, v) VALUES ('moderation', '1')"); } catch (Throwable $e) {}
-    try { $p->exec("INSERT INTO settings (k, v) VALUES ('schema', '1')"); } catch (Throwable $e) {}
+    try { $p->exec("INSERT INTO settings (k, v) VALUES ('schema', '2')"); } catch (Throwable $e) { try { $p->exec("UPDATE settings SET v='2' WHERE k='schema'"); } catch (Throwable $e2) {} }
 }
 
 function setting(string $k, string $d = ''): string {

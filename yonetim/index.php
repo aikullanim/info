@@ -46,7 +46,7 @@ function adm_head(string $t, string $tab = ''): void {
     header('Content-Type: text/html; charset=utf-8');
     echo '<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' . e($t) . ' · Yönetim</title>' . adm_css() . '</head><body>';
     if ($tab !== '') {
-        $tabs = ['panel' => 'Panel', 'bekleyen' => 'Bekleyenler', 'sorular' => 'Sorular', 'cevaplar' => 'Cevaplar', 'ayarlar' => 'Ayarlar'];
+        $tabs = ['panel' => 'Panel', 'bekleyen' => 'Bekleyenler', 'sorular' => 'Sorular', 'cevaplar' => 'Cevaplar', 'aboneler' => 'Aboneler', 'ayarlar' => 'Ayarlar'];
         echo '<div class="top"><h1>ai<i>.</i>kullanım · Yönetim</h1><div class="act"><a class="btn" href="/topluluk/" target="_blank" rel="noopener">Topluluğu aç</a>'
            . '<form class="inl" method="post"><input type="hidden" name="csrf" value="' . e($_SESSION['csrf']) . '"><input type="hidden" name="do" value="logout"><button>Çıkış</button></form></div></div><div class="tabs">';
         foreach ($tabs as $k => $v) echo '<a href="?s=' . $k . '"' . ($tab === $k ? ' class="on"' : '') . '>' . $v . '</a>';
@@ -157,6 +157,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['flash'] = 'Dijital ürünler ayarı kaydedildi.'; back('?s=ayarlar');
         case 'ex_on':  ex_cookie(true);  $_SESSION['flash'] = 'Bu cihaz analizden hariç tutuluyor.'; back('?s=ayarlar');
         case 'ex_off': ex_cookie(false); $_SESSION['flash'] = 'Bu cihaz artık analize dahil.'; back('?s=ayarlar');
+        case 'sub_del':
+            $p->prepare('DELETE FROM subscribers WHERE id=?')->execute([(int)($_POST['id'] ?? 0)]);
+            $_SESSION['flash'] = 'Abone silindi.'; back('?s=aboneler');
         case 'pw':
             $h = (string)$p->query('SELECT pass_hash FROM admin WHERE id=1')->fetchColumn();
             $n = (string)($_POST['new'] ?? '');
@@ -170,6 +173,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $s = (string)($_GET['s'] ?? 'panel');
+if ($s === 'export_abone') {
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="aboneler-' . date('Ymd') . '.csv"');
+    $o = fopen('php://output', 'w'); fwrite($o, "\xEF\xBB\xBF");
+    fputcsv($o, ['id', 'e-posta', 'kaynak', 'onay_tarihi']);
+    foreach ($p->query('SELECT * FROM subscribers ORDER BY id') as $r) fputcsv($o, [$r['id'], preg_match('/^[=+\-@\t\r]/', $r['email']) ? "'" . $r['email'] : $r['email'], $r['source'], $r['consent_at']]);
+    exit;
+}
+if ($s === 'aboneler') {
+    adm_head('Aboneler', 'aboneler'); flashes();
+    $rows = $p->query('SELECT * FROM subscribers ORDER BY id DESC LIMIT 1000')->fetchAll();
+    echo '<div class="card"><h2 style="margin-top:0">E-posta bildirim listesi (' . count($rows) . ')</h2><p class="mu">Yeni video yayınlandığında haber vermek için e-posta bırakanlar. Her biri onay kutusunu işaretlemiştir. Listeyi yalnızca bu amaçla kullan, e-posta başına "abonelikten çık" imkanı sun.</p><div class="act" style="margin-bottom:12px"><a class="btn" href="?s=export_abone">CSV indir</a></div>';
+    if (!$rows) echo '<p class="mu">Henüz kimse kaydolmadı.</p>';
+    else {
+        echo '<table><tr><th>E-posta</th><th>Tarih</th><th></th></tr>';
+        foreach ($rows as $r) echo '<tr><td>' . e($r['email']) . '</td><td>' . e($r['consent_at']) . '</td><td>' . del_form('sub_del', (int)$r['id'], '?s=aboneler') . '</td></tr>';
+        echo '</table>';
+    }
+    echo '</div>'; adm_foot(); exit;
+}
 if ($s === 'export') {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="sorular-' . date('Ymd') . '.csv"');

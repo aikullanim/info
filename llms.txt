@@ -1,8 +1,8 @@
 # ai.kullanım
 
-> İstanbul, Türkiye'den ücretsiz AI kitleri, Claude skill rehberleri ve soru-cevap topluluğu. Site dili Türkçedir.
+> İstanbul, Türkiye'den AI araçlarını verimli kullanmayı anlatan videolar (YouTube, TikTok, Instagram), rehberler ve ücretsiz kaynaklar. Site dili Türkçedir.
 
-ai.kullanım; Claude skill kurulumu, AI animasyon, ses efekti ve telifsiz medya için kısa PDF kitler yayınlar. Her kit: araç, link ve kopyalanıp yapıştırılacak komut içerir. Kitler ücretsizdir.
+ai.kullanım; YouTube, TikTok ve Instagram'da uzun ve kısa videolarla AI araçlarını (Claude, AI animasyon, ses efekti, telifsiz medya) anlatır ve videolara eşlik eden kısa PDF kitler yayınlar. Her kit: araç, link ve kopyalanıp yapıştırılacak komut içerir. Kitler ücretsizdir.
 
 ## Ana sayfalar
 - [Ana sayfa](https://aikullanim.com/): Tüm ücretsiz kitler ve kanallar
