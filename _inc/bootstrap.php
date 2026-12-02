@@ -12,7 +12,7 @@ if (!is_array($CFG)) {
     exit;
 }
 
-const CATS = ['genel' => 'Genel', 'claude' => 'Claude & Skill', 'animasyon' => 'Animasyon', 'ses' => 'Ses & Medya', 'diger' => 'Diğer'];
+const CATS = ['genel' => 'Genel', 'claude' => 'AI asistanları & Skill', 'animasyon' => 'Animasyon', 'ses' => 'Ses & Medya', 'diger' => 'Diğer'];
 
 function cfg(string $k, $d = null) { global $CFG; return $CFG[$k] ?? $d; }
 function base_url(): string { return rtrim((string)cfg('site', 'https://aikullanim.com'), '/'); }

@@ -74,8 +74,8 @@ $ld = [
     ],
 ];
 html_head([
-    'title' => 'Topluluk: AI ve Claude skill soru-cevap | ai.kullanım',
-    'desc' => 'İstanbul’dan, Türkiye’nin AI meraklıları için soru-cevap topluluğu. Claude skill, AI animasyon ve ses üzerine sorunu sor, cevapları ve beğenileri gör.',
+    'title' => 'Topluluk: AI ve Skill soru-cevap | ai.kullanım',
+    'desc' => 'İstanbul’dan, Türkiye’nin AI meraklıları için soru-cevap topluluğu. Skill, AI animasyon ve ses üzerine sorunu sor, cevapları ve beğenileri gör.',
     'canonical' => base_url() . '/topluluk/',
     'robots' => $plain ? 'index,follow,max-image-preview:large' : 'noindex,follow',
     'jsonld' => [$ld],
@@ -84,7 +84,7 @@ html_head([
 <main class="pg wide tl" id="icerik">
 <nav class="crumb" aria-label="Sayfa yolu"><ol><li><a href="/">Ana sayfa</a></li><li aria-current="page">Topluluk</li></ol></nav>
 <h1>ai.kullanım <em>Topluluk</em></h1>
-<p class="lead">İstanbul’dan, Türkiye’nin AI meraklıları için soru-cevap alanı. Claude skill, AI animasyon ve ses üzerine sorunu sor, cevapları oku, işine yarayanı beğen.</p>
+<p class="lead">İstanbul’dan, Türkiye’nin AI meraklıları için soru-cevap alanı. Skill, AI animasyon ve ses üzerine sorunu sor, cevapları oku, işine yarayanı beğen.</p>
 <p class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>İstanbul, Türkiye</p>
 
 <?php if (isset($_GET['gonderildi'])): ?>
@@ -99,7 +99,7 @@ html_head([
 <input type="hidden" name="tok" value="<?= e(form_token()) ?>">
 <div class="hp" aria-hidden="true"><label>Bu alanı boş bırak <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <label class="fld">Sorun
-<input type="text" name="title" maxlength="200" required minlength="10" placeholder="Örn. Claude skill'i telefonuma nasıl kurarım?" value="<?= e($old['title']) ?>"></label>
+<input type="text" name="title" maxlength="200" required minlength="10" placeholder="Örn. Skill'i telefonuma nasıl kurarım?" value="<?= e($old['title']) ?>"></label>
 <label class="fld">Ayrıntı <small>(isteğe bağlı)</small>
 <textarea name="body" rows="4" maxlength="2000" placeholder="Ne denedin, nerede takıldın?"><?= e($old['body']) ?></textarea></label>
 <div class="row2">
