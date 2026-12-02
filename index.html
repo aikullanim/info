@@ -232,6 +232,7 @@ h2 em{font-style:normal;color:#6B7080;display:block}
 .rhb.run .ring .fg{stroke-dashoffset:94.25}
 @media (max-width:520px){.rhb{top:76px;gap:9px;padding:8px 10px 8px 12px}.rht small{display:none}}
 @media (prefers-reduced-motion:reduce){.rhb,.rhb.out{transition:opacity .3s;transform:translate(-50%,0)}.rha svg{animation:none}.rhb .ring .fg{transition:none}}
+.sbf.hl{animation:hl 1.1s ease-in-out 2}@keyframes hl{50%{box-shadow:0 0 0 6px rgba(255,107,53,.35);border-radius:16px}}@media (prefers-reduced-motion:reduce){.sbf.hl{animation:none;outline:2px solid var(--or);outline-offset:6px}}
 </style>
 </head>
 <body>
@@ -357,14 +358,7 @@ h2 em{font-style:normal;color:#6B7080;display:block}
 <div class="yt-pop" id="ytpop" role="dialog" aria-label="Bildirim seçenekleri" hidden>
 <div class="pop-h"><b>Bildirim al</b><button type="button" class="pop-x" id="popx" aria-label="Kapat">×</button></div>
 <a class="po" href="https://www.youtube.com/@ai.kullanim?sub_confirmation=1" target="_blank" rel="noopener"><span class="pi y"><svg viewBox="0 0 24 24"><path d="M10 15V9l5.2 3z"/><rect x="2.5" y="5" width="19" height="14" rx="4"/></svg></span><span><b>YouTube bildirimi</b><small>Kanala abone ol, zil simgesine dokunup "Tümü"nü seç.</small></span></a>
-<button type="button" class="po" id="mailopt" aria-expanded="false" aria-controls="mailform"><span class="pi m"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span><span><b>Mail bildirimi</b><small>Yeni video, anket ya da bilgi olduğunda e-postana haber gelsin.</small></span></button>
-<form class="sbf" id="mailform" novalidate hidden>
-<input type="text" inputmode="email" autocapitalize="off" spellcheck="false" name="email" placeholder="E-posta adresin" required autocomplete="email" aria-label="E-posta adresin">
-<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-<label class="ck2"><input type="checkbox" name="consent" value="1"> ai.kullanım'dan yeni video, anket ve bilgilendirme e-postaları almayı kabul ediyorum. <a href="gizlilik/#eposta">Aydınlatma metni</a></label>
-<button type="submit" class="sbb">Haber ver</button>
-<p class="sbm" role="status" aria-live="polite"></p>
-</form>
+<button type="button" class="po" id="mailopt"><span class="pi m"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span><span><b>Mail bildirimi</b><small>Yeni video, anket ya da bilgi olduğunda e-postana haber gelsin. Seçince aşağıdaki forma ineriz.</small></span></button>
 </div>
 
 <footer class="ft">
@@ -451,13 +445,16 @@ document.getElementById('rha').addEventListener('click',function(){end();var k=d
 })();</script>
 <script data-goatcounter="https://aikullanim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>(function(){
-var bell=document.getElementById('bellbtn'),pop=document.getElementById('ytpop'),mo=document.getElementById('mailopt'),mf=document.getElementById('mailform');
+var bell=document.getElementById('bellbtn'),pop=document.getElementById('ytpop'),mo=document.getElementById('mailopt'),mf=null;
 function tog(btn,el,force){var o=typeof force==='boolean'?force:el.hidden;el.hidden=!o;btn.setAttribute('aria-expanded',o?'true':'false');return o}
-function closePop(){tog(bell,pop,false);if(mf)tog(mo,mf,false)}
-if(bell&&pop){bell.addEventListener('click',function(){var o=tog(bell,pop);if(!o&&mf){tog(mo,mf,false)}});
+function closePop(){tog(bell,pop,false)}
+if(bell&&pop){bell.addEventListener('click',function(){tog(bell,pop)});
  var px=document.getElementById('popx');if(px)px.addEventListener('click',function(){closePop();bell.focus()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden){closePop();bell.focus()}});}
-if(mo&&mf){mo.addEventListener('click',function(){var o=tog(mo,mf);if(o){var i=mf.querySelector('input[name=email]');if(i)i.focus()}});}
+if(mo){mo.addEventListener('click',function(){closePop();var sec=document.getElementById('iletisim');if(!sec)return;var f=sec.querySelector('form.sbf');
+ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ sec.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});
+ setTimeout(function(){var i=f&&f.querySelector('input[name=email]');if(i){try{i.focus({preventScroll:true})}catch(e){i.focus()}}if(f){f.classList.add('hl');setTimeout(function(){f.classList.remove('hl')},2200)}},rm?0:800);});}
 var DOMS=['@gmail.com','@icloud.com','@outlook.com','@hotmail.com','@yahoo.com'];
 document.querySelectorAll('form.sbf').forEach(function(f){var inp=f.querySelector('input[name=email]');var d=document.createElement('div');d.className='dom';
  DOMS.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x;b.addEventListener('click',function(){var v=inp.value.trim();var a=v.indexOf('@');var l=a<0?v:v.slice(0,a);inp.value=l+x;inp.focus();if(!l){try{inp.setSelectionRange(0,0)}catch(e){}}});d.appendChild(b)});
